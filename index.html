@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طِيبَة</title>
+<meta name="claude:search" content="Arabic and Uzbek (language switch) demo shop app for a traditional herb and spice store (attara). Shoppers browse spices, herbs, natural oils, honey, seeds and dried fruits, henna, rose water and harmal (isiriq) with prices in Egyptian pounds, watch short preparation previews, save favourites, fill a cart and place delivery orders, and ask a chat assistant when items come back in stock and reserve them. A separate owner panel adds products, edits prices, marks items out of stock and lists orders and reservations. Deep green, brown, beige and gold, like a mobile shopping app.">
+<meta name="theme-color" content="#1F4D36">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lemonada:wght@700&family=Readex+Pro:wght@500;600;700&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F4ECDD,#14110C);--card:light-dark(#FFFBF4,#1F1912);--ink:light-dark(#2B1F14,#F2E8D6);--mute:light-dark(#76624C,#B4A285);
+--line:light-dark(#E3D4BA,#3A2F23);--tint:light-dark(#EDE1CB,#2A2218);--g:light-dark(#1F4D36,#163627);--g2:light-dark(#2D6A4B,#86BF98);
+--gold:light-dark(#A97A14,#D8AE4C);--goldb:#C99A2E;--br:light-dark(#6B4426,#C99B6B);--red:light-dark(#A33A2A,#EE9583);--btn:light-dark(#1F4D36,#2E6A4B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,h4{font-family:"Reem Kufi",Tajawal,sans-serif;line-height:1.15;margin:0;font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--goldb);outline-offset:2px}
+img{max-width:100%;display:block}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw,env(safe-area-inset-left,0px))}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+
+/* hero */
+.top{background:var(--g);color:#F4ECDD;padding-top:max(18px,env(safe-area-inset-top,0px))}
+.bar{display:flex;align-items:center;gap:10px;padding-block:6px 4px}
+.mark{width:40px;height:40px;flex:none}
+.bar b{font-family:"Reem Kufi",sans-serif;font-size:20px;color:#E8C66A;font-weight:600}
+.bar .who{margin-inline-start:auto;font-size:14px;opacity:.85;display:flex;gap:6px;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:20px;padding-top:10px}
+.hero h1{font-size:clamp(32px,6vw,50px);color:#F4ECDD;font-weight:700}
+.hero p{margin-top:12px;font-size:17px;max-width:30em;color:#E6DCC7}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-bottom:22px}
+.hero .tags span{border:1px solid #C99A2E88;color:#E8C66A;border-radius:999px;padding:4px 12px;font-size:14px}
+.hero svg.scene{width:100%;height:auto;display:block;max-height:300px}
+@media(max-width:720px){.hero .tags{display:none}.hero{grid-template-columns:1fr}.hero svg.scene{max-height:230px}.hero .tags{padding-bottom:0}}
+
+/* shop */
+.shop{padding-block:18px 28px}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding-inline:14px;height:52px;margin-top:-6px;position:relative;box-shadow:0 8px 24px #3b28150f}
+.search input{border:0;background:none;outline:0;flex:1;font-size:16px;height:100%}
+.search .ic{color:var(--mute)}
+.chips{display:flex;gap:8px;margin-block:14px 16px}
+.chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.chip.on{background:var(--btn);border-color:var(--btn);color:#fff}
+.head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;gap:12px}
+.head h2{font-size:24px}.head small{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,44vw),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 8px 10px;position:relative;cursor:pointer;display:flex;flex-direction:column}
+.pic{aspect-ratio:1;background:var(--tint);border-radius:15px;overflow:hidden;position:relative}
+.pic svg,.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card.off .pic>svg,.card.off .pic>img{opacity:.55}
+.card h3{font-size:17px;margin-top:10px;padding-inline:4px}
+.unit{font-size:14px;color:var(--mute);padding-inline:4px}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:8px 4px 0;gap:6px}
+.price{font-weight:800;font-size:17px;color:var(--g2)}
+.add{width:44px;height:44px;border-radius:14px;background:var(--btn);color:#fff;display:grid;place-items:center}
+.soon{font-size:13px;color:var(--br);background:var(--tint);border-radius:10px;padding:4px 8px;text-align:center;line-height:1.3}
+.fav{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;background:light-dark(#FFFBF4E6,#1F1912E6);display:grid;place-items:center;color:var(--br)}
+.fav.on{color:var(--red)}.fav.on svg{fill:currentColor}
+.vid{position:absolute;bottom:8px;inset-inline-start:8px;background:#1F1912CC;color:#F4ECDD;font-size:13px;border-radius:999px;padding:3px 10px 3px 8px;display:flex;align-items:center;gap:4px}
+.vid svg.ic{width:14px;height:14px;fill:currentColor;stroke:none}
+.out{position:absolute;top:10px;inset-inline-start:10px;background:var(--br);color:#fff;font-size:13px;border-radius:999px;padding:2px 10px}
+.empty{text-align:center;padding:36px 16px;color:var(--mute)}
+.empty svg{width:150px;margin:0 auto 10px;display:block}
+.empty h3{color:var(--ink);font-size:21px;margin-bottom:6px}
+.btn{min-height:48px;padding:0 22px;border-radius:14px;background:var(--btn);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.gold{background:var(--goldb);color:#21170E}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.full{width:100%}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding-block:20px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.foot .btn{margin-inline-start:auto;min-height:44px;font-size:15px}
+
+/* bottom nav */
+nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs a,nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:500;position:relative}
+nav.tabs .on{color:var(--g2)}nav.tabs .on svg.ic{stroke-width:2.4}
+.badge{position:absolute;top:8px;inset-inline-start:calc(50% + 4px);background:var(--goldb);color:#21170E;font-size:12px;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+
+/* sheet */
+.ovl{position:fixed;inset:0;z-index:40;background:#0d0a0699;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:min(620px,100%);max-height:94%;overflow:auto;border-radius:26px 26px 0 0;padding:14px 18px calc(20px + env(safe-area-inset-bottom,0px));position:relative}
+@media(min-width:760px){.ovl{align-items:center}.sheet{border-radius:26px;max-height:90%}}
+.x{position:absolute;top:22px;inset-inline-end:26px;z-index:3;width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;border:1px solid var(--line)}
+.big{aspect-ratio:1.25;background:var(--tint);border-radius:20px;overflow:hidden;position:relative}
+.big>svg,.big>img{width:100%;height:100%;object-fit:contain;display:block}
+.big>img{object-fit:cover}
+.play{display:flex;align-items:center;gap:8px;margin-top:-26px;margin-inline-start:14px;position:relative;z-index:2;background:var(--goldb);color:#21170E;font-weight:700;border-radius:999px;min-height:46px;padding:0 18px;box-shadow:0 6px 18px #0003}
+.play svg.ic{fill:currentColor;stroke:none;width:18px;height:18px}
+.sheet h2{font-size:28px;margin-top:16px}
+.meta{color:var(--mute);font-size:15px;margin-top:4px}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-block:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.pbar b{font-size:24px;color:var(--g2);font-weight:800}
+.st{font-size:14px;font-weight:700;border-radius:999px;padding:4px 12px}
+.st.ok{background:light-dark(#DCEBDD,#21402F);color:var(--g2)}
+.st.no{background:light-dark(#F3E0D2,#3B2A1E);color:var(--br)}
+.sec{margin-top:16px}.sec h4{font-size:17px;color:var(--gold);margin-bottom:4px}
+.note{font-size:14px;color:var(--mute);margin-top:12px;border-inline-start:3px solid var(--goldb);padding-inline-start:10px}
+.acts{display:flex;gap:10px;margin-top:20px;align-items:stretch}
+.acts .btn{flex:1}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.qty button{width:44px;height:48px;display:grid;place-items:center}
+.qty span{min-width:30px;text-align:center;font-weight:800}
+.ifav{width:52px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;color:var(--br);background:var(--card)}
+.ifav.on{color:var(--red)}.ifav.on svg{fill:currentColor}
+form.mini{display:grid;gap:10px;margin-top:16px;padding:14px;border:1px dashed var(--goldb);border-radius:16px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mute)}
+input,select,textarea{font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:46px;color:var(--ink);width:100%}
+textarea{resize:vertical}
+input[type=color]{padding:4px;height:46px}
+
+/* video preview */
+.player{position:absolute;inset:0;background:#120E09}
+.player .stage{position:absolute;inset:0}
+.player .stage svg{width:100%;height:100%;display:block;animation:kb 3.4s ease-out both}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.segs{position:absolute;top:10px;inset-inline:12px;display:flex;gap:5px;z-index:2;direction:ltr}
+.segs i{flex:1;height:4px;border-radius:2px;background:#ffffff4d;overflow:hidden;position:relative}
+.segs i.done{background:#fff}
+.segs i.now::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:fill 3.4s linear both}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cap{position:absolute;inset-inline:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,#000000c0);color:#fff;font-size:17px;font-weight:700;line-height:1.45}
+.cap small{display:block;font-weight:400;font-size:13px;opacity:.8;margin-top:4px}
+.replay{position:absolute;inset:0;display:grid;place-items:center;background:#0008;color:#fff;font-weight:700;z-index:3}
+.replay span{background:var(--goldb);color:#21170E;padding:10px 20px;border-radius:999px}
+
+/* cart */
+.page{padding-block:22px 30px}
+.page h1{font-size:clamp(30px,5vw,42px)}
+.cart{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:18px;align-items:start}
+@media(max-width:820px){.cart{grid-template-columns:1fr}}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;margin-bottom:10px}
+.line .th{width:72px;height:72px;border-radius:12px;background:var(--tint);overflow:hidden}
+.line .th svg,.line .th img{width:100%;height:100%;object-fit:cover}
+.line b{display:block;font-size:16px}.line small{color:var(--mute);font-size:14px}
+.line .qty{height:44px}.line .qty button{height:44px;width:38px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.box h3{font-size:20px;margin-bottom:10px}
+.sum{display:flex;justify-content:space-between;padding-block:6px;color:var(--mute)}
+.sum.t{color:var(--ink);font-weight:800;font-size:19px;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.fields{display:grid;gap:12px;margin-top:14px}
+.cod{display:flex;gap:10px;align-items:center;background:var(--tint);border-radius:12px;padding:10px 12px;font-size:15px}
+.err{color:var(--red);font-size:14px;font-weight:700}
+.done{text-align:center;max-width:520px;margin-inline:auto;padding-block:30px}
+.done svg{width:170px;margin:0 auto}
+.done h1{margin-top:10px}
+.done .no{display:inline-block;margin-block:14px;font-size:22px;font-weight:800;background:var(--card);border:1px dashed var(--goldb);border-radius:14px;padding:8px 20px}
+
+/* chat */
+.chat{position:fixed;z-index:50;inset:0;background:var(--bg);display:flex;flex-direction:column}
+@media(min-width:760px){.chat{inset:auto;bottom:90px;inset-inline-start:24px;width:400px;height:min(640px,calc(100% - 120px));border-radius:24px;border:1px solid var(--line);box-shadow:0 20px 60px #0004;overflow:hidden}}
+.chat header{background:var(--g);color:#F4ECDD;display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top,0px)) 14px 12px}
+.chat header .mark{width:38px;height:38px}
+.chat header b{display:block;font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:17px}
+.chat header small{font-size:13px;opacity:.8}
+.chat header button{margin-inline-start:auto;width:44px;height:44px;display:grid;place-items:center;color:#F4ECDD}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.55}
+.m.bot{background:var(--card);border:1px solid var(--line);border-start-start-radius:6px;align-self:flex-start}
+.m.me{background:var(--btn);color:#fff;border-start-end-radius:6px;align-self:flex-end}
+.m .ma{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.m .ma .btn{min-height:42px;font-size:15px;padding:0 14px}
+.m form{display:grid;gap:8px;margin-top:10px}
+.cchips{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:100%}
+.cchips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--goldb);color:var(--gold);background:transparent;font-size:15px;font-weight:500}
+.inp{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+.inp input{flex:1}
+.inp button{width:48px;height:48px;border-radius:14px;background:var(--btn);color:#fff;display:grid;place-items:center;flex:none}
+.inp button svg{transform:scaleX(-1)}
+
+/* admin */
+.adm{background:var(--g);color:#F4ECDD;padding-top:max(16px,env(safe-area-inset-top,0px))}
+.adm .bar a{margin-inline-start:auto;color:#E8C66A;text-decoration:none;font-weight:700;min-height:44px;display:flex;align-items:center}
+.adm h1{font-size:clamp(28px,5vw,40px);padding-block:8px 18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-bottom:20px}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:#ffffff12;border:1px solid #ffffff22;border-radius:16px;padding:12px}
+.stat b{display:block;font-size:28px;font-weight:800;color:#E8C66A;line-height:1.2}
+.stat span{font-size:14px;color:#E6DCC7}
+.atabs{display:flex;gap:6px;margin-block:16px}
+.atabs button{flex:none;min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;color:var(--mute);border:1px solid var(--line);background:var(--card)}
+.atabs button.on{background:var(--btn);color:#fff;border-color:var(--btn)}
+.atabs .n{background:var(--goldb);color:#21170E;border-radius:9px;padding:0 6px;font-size:13px;margin-inline-start:6px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;display:grid;gap:8px}
+.ord .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.ord .h b{font-size:18px}.ord small{color:var(--mute)}
+.ord ul{margin:0;padding-inline-start:18px;font-size:15px}
+.ord .tot{font-weight:800;color:var(--g2)}
+.ord select{width:auto;min-width:150px}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--tint)}
+.tag.new{background:var(--goldb);color:#21170E}
+.prow{display:grid;grid-template-columns:56px minmax(0,1.4fr) 110px minmax(0,1.2fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:8px}
+.prow .th{width:56px;height:56px;border-radius:12px;background:var(--tint);overflow:hidden}
+.prow .th svg,.prow .th img{width:100%;height:100%;object-fit:cover}
+.prow b{display:block}.prow small{color:var(--mute);font-size:13px}
+.prow input{min-height:42px;padding:6px 10px}
+.prow .stk{display:grid;gap:6px}
+.ops{display:flex;gap:4px}
+.ops button{min-width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);padding:0 8px;font-size:13px;font-weight:700}
+.ops button.arm{background:var(--red);color:#fff;border-color:var(--red)}
+@media(max-width:700px){.prow{grid-template-columns:56px minmax(0,1fr) auto}.prow .pr,.prow .stk{grid-column:1/-1}.prow .pr{grid-template-columns:auto 1fr;align-items:center}}
+.sw{display:flex;align-items:center;gap:10px;color:var(--ink);cursor:pointer;min-height:44px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span{width:50px;height:28px;border-radius:14px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw span::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:inset-inline-start .2s;box-shadow:0 1px 3px #0003}
+.sw input:checked+span{background:var(--g2)}
+.sw input:checked+span::after{inset-inline-start:25px}
+.sw input:focus-visible+span{outline:3px solid var(--goldb);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px}
+.panel h3{font-size:21px;margin-bottom:12px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fgrid .wide{grid-column:1/-1}
+.fgrid .prev{grid-column:1/-1;width:140px;height:140px;border-radius:18px;background:var(--tint);overflow:hidden}
+.fgrid .prev svg,.fgrid .prev img{width:100%;height:100%;object-fit:cover}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.gate{max-width:380px;margin:30px auto;text-align:center}
+.gate form{display:grid;gap:12px;margin-top:16px}
+.gate input{text-align:center;font-size:22px;letter-spacing:8px}
+.qrbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+#qr{background:#fff;padding:12px;border-radius:14px;width:184px;height:184px;display:grid;place-items:center;color:#555;font-size:13px;text-align:center}
+#qr img,#qr canvas{width:160px!important;height:160px!important}
+@media(max-width:560px){.qrbox{grid-template-columns:1fr}}
+.hint{font-size:14px;color:var(--mute)}
+
+.toast{position:fixed;z-index:60;bottom:calc(92px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:700;font-size:15px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 30px #0003}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* language switch */
+.lang{position:relative;flex:none}
+.bar>b{margin-inline-end:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bar .who{margin-inline-start:0!important;white-space:nowrap}
+.bar a{white-space:nowrap;flex:none}
+@media(max-width:480px){[dir=ltr] .bar .who{display:none}}
+.lbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid #C99A2E99;background:#0000002a;color:#F4ECDD;font-weight:700;font-size:14px}
+.lbtn .ic{width:18px;height:18px}
+.lmenu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:40;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px #0003;padding:6px;min-width:170px;display:grid}
+.lmenu button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 12px;border:0;background:none;border-radius:10px;font-weight:600;text-align:start;color:inherit}
+.lmenu button.on{background:var(--tint);color:var(--btn)}
+.lmenu .ic{width:18px;height:18px}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ptop .lbtn{color:var(--ink);background:var(--card);border-color:var(--line)}
+[dir=rtl] .segs i.now::after{transform-origin:right}
+[dir=ltr] .inp button svg{transform:none}
+
+/* ---- design from reference video ---- */
+/* text: bold tight geometric type, dark gradient, key word in a lime highlight box */
+h1,h2,h3,h4,.bar b,.chat header b{font-family:"Readex Pro",Tajawal,sans-serif;font-weight:700}
+[dir=ltr] h1,[dir=ltr] h2{letter-spacing:-.025em}
+/* top banner: white with soft lime blur (video opening) */
+.top{position:relative;isolation:isolate;color:#1B2416;background:
+ radial-gradient(75% 55% at 90% 2%,#8FCE45 0%,#A6DA6A99 40%,#fff0 78%),
+ radial-gradient(55% 40% at 50% 0%,#BCE58A 0%,#fff0 72%),
+ radial-gradient(70% 50% at 2% 100%,#76AC3A 0%,#98C764AA 38%,#fff0 78%),
+ radial-gradient(50% 40% at 100% 72%,#CDEB98 0%,#fff0 72%),
+ radial-gradient(45% 35% at 0% 30%,#D6EFAA 0%,#fff0 70%),
+ #F4FAE8}
+.top .bar b{color:#1B3A12}
+.top .bar .who{color:#33402C;opacity:1}
+.top .lbtn{color:#1B2416;background:#FFFFFFB3;border-color:#98D35299;backdrop-filter:blur(6px)}
+.hero h1{color:#151B12;background:linear-gradient(100deg,#0E140C 0%,#2A3326 55%,#5A6553 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1 mark{-webkit-text-fill-color:#3E8E12;color:#3E8E12;background:#C9F07A99;padding:0 .14em;border-inline:3px solid #7CC52E;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{color:#3B4733}
+.hero .tags span{border-color:#7FB24399;color:#2F6A12;background:#FFFFFF80}
+/* bottom menu: deep green with glossy light-green glow (rest of video) */
+/* bottom bar = a pool of deep green water; the active tab is a lime ball floating half-submerged in it */
+nav.tabs{background:none;border-top:0;overflow:visible;display:block}
+nav.tabs .tabrow{position:relative;z-index:3;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs svg.wbody,nav.tabs svg.wline{position:absolute;left:0;top:-30px;width:100%;height:calc(100% + 30px);pointer-events:none;overflow:visible}
+nav.tabs svg.wbody{z-index:0;filter:drop-shadow(0 -6px 16px #03251b55)}
+nav.tabs svg.wline{z-index:1;filter:drop-shadow(0 0 5px #B8F55ACC)}
+nav.tabs .ball{position:absolute;left:0;top:0;z-index:2;width:52px;height:52px;border-radius:50%;pointer-events:none;display:grid;place-items:center;color:#0D2A12;
+ background:radial-gradient(circle at 35% 28%,#EEFFC4 0%,#C6F96E 38%,#8FD33F 100%);box-shadow:0 0 24px #B8F55A80;will-change:transform}
+nav.tabs .ball .bi{position:relative;display:grid;place-items:center}
+nav.tabs .ball .ic{stroke-width:2.4;width:24px;height:24px}
+nav.tabs .ball .badge{top:-8px;inset-inline-start:auto;inset-inline-end:-10px;z-index:2}
+nav.tabs .ball[hidden]{display:none}
+nav.tabs a,nav.tabs button{color:#CFE3C4B3;justify-content:flex-start;padding-top:4px;gap:0;min-height:66px}
+nav.tabs .bub{position:relative;width:48px;height:48px;display:grid;place-items:center}
+nav.tabs .bub+span{margin-top:-8px}
+nav.tabs .on{color:#B8F55A}
+nav.tabs .on .bub{visibility:hidden}
+nav.tabs .badge{top:2px;inset-inline-start:auto;inset-inline-end:-2px}
+
+/* product area background: deep green with light-green glow (video middle) */
+main.shop::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(55% 40% at 92% 8%,#3A7A22 0%,#2F611D99 35%,#2F611D00 70%),
+ radial-gradient(60% 45% at 6% 92%,#4F7F3C 0%,#45713B88 35%,#45713B00 72%),
+ radial-gradient(45% 35% at 70% 60%,#2A5A26AA 0%,#2A5A2600 70%),
+ radial-gradient(70% 50% at 25% 30%,#0E3424 0%,#0E342400 75%),
+ #03251B}
+main.shop .head h2{color:#F4FAEC}
+main.shop .head small,main.shop .empty,main.shop .foot{color:#CFE3C4CC}
+main.shop .empty h3{color:#F4FAEC}
+main.shop .foot{border-top-color:#9BE15D33}
+main.shop .foot .btn.ghost{color:#F4FAEC;border-color:#9BE15D66}
+main.shop .chip{background:#FFFFFF14;border-color:#9BE15D40;color:#E6F2DE}
+main.shop .chip.on{background:#B8F55A;border-color:#B8F55A;color:#0D2A12;box-shadow:0 0 16px #B8F55A55}
+main.shop .search{border-color:#9BE15D55}
+
+/* product cards: cream */
+.card{background:linear-gradient(180deg,#FBF1D9 0%,#F3E3BE 100%);border-color:#E6D19F;color:#2B1F14;box-shadow:0 10px 26px #0000002e}
+.card .pic{background:#FFF8E8}
+.card .unit{color:#7A6447}
+.card .price{color:#2D6A2A}
+.card .add{background:#1F4D36;color:#fff}
+.card .soon{background:#EBD7AA;color:#6B4426}
+.card .fav{background:#FFF8E8E6;color:#6B4426}
+.card .fav.on{color:#A33A2A}
+
+/* opening splash: liquid word on lime, like the reference video */
+#splash{position:fixed;inset:0;z-index:100;background:#80C40B;display:grid;place-items:center;transition:opacity .5s ease,transform .5s ease;cursor:pointer}
+#splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#splash svg{width:min(92vw,560px);height:auto;overflow:visible}
+#splash text{font-family:Lemonada,"Readex Pro",Tajawal,sans-serif;font-weight:700;font-size:118px;fill:#fff}
+
+/* profile */
+.prof{display:flex;align-items:center;gap:14px;margin:16px 0}
+.prof .av{width:60px;height:60px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 26px "Readex Pro",sans-serif;color:#0D2A12;background:radial-gradient(circle at 35% 28%,#EEFFC4 0%,#C6F96E 38%,#8FD33F 100%)}
+.prof .av .ic{width:28px;height:28px}
+.prof b{display:block;font-size:20px}.prof small{color:var(--mute);font-size:15px}
+.sh{font-size:22px;margin:26px 0 12px}
+nav.tabs a,nav.tabs button{font-size:12px;white-space:nowrap}
+
+/* brand wordmark + empty banner (content to come later) */
+.bar b.brand{font-family:Lemonada,"Readex Pro",sans-serif;font-weight:700;font-size:24px;color:#3E8E12;line-height:1.2;unicode-bidi:isolate}
+.hero.hero-empty{display:block;min-height:clamp(150px,26vw,260px);padding:0}
+
+/* banner: big wordmark with a light sweeping over the letters, and what the shop sells in 3 words */
+.top .bar>.mark{margin-inline-end:auto}
+.hero.hero-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:clamp(190px,32vw,300px);padding:4px 0 26px}
+.hero h1.wm{font-family:Lemonada,"Readex Pro",sans-serif;font-weight:700;font-size:clamp(76px,22vw,150px);line-height:1.25;letter-spacing:0;padding:.05em .2em;
+ color:#3E8E12;background:linear-gradient(110deg,#3E8E12 0%,#3E8E12 40%,#B8F55A 46%,#FFFFFF 50%,#B8F55A 54%,#3E8E12 60%,#3E8E12 100%);background-size:260% 100%;background-position:0% 0;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 14px #9BE15D88);animation:sweep 3.6s ease-in-out 3.9s infinite}
+@keyframes sweep{0%{background-position:0% 0;filter:drop-shadow(0 0 14px #9BE15D88)}27%{filter:drop-shadow(0 0 24px #B8F55AEE)}55%,100%{background-position:100% 0;filter:drop-shadow(0 0 14px #9BE15D88)}}
+.hero .tri{margin-top:2px;font:600 clamp(17px,4.6vw,22px)/1.4 "Readex Pro",Tajawal,sans-serif;color:#2F4A22;letter-spacing:.01em}
+@media(prefers-reduced-motion:reduce){.hero h1.wm{animation:none}}
+
+#flyer{position:fixed;left:0;top:0;width:40px;height:40px;z-index:101;pointer-events:none;transform-origin:0 0;will-change:transform}
+#flyer svg{display:block;overflow:visible}
+.splashing .top .bar>.mark{visibility:hidden}
+
+.top .bar>.mark{cursor:pointer}
+
+.head small{white-space:nowrap;flex:none}
+</style>
+</head>
+<body>
+<div id="splash" role="img" aria-label="طِيبَة"><svg viewBox="0 0 400 300" aria-hidden="true">
+<defs><filter id="goo" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation="4.5"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter>
+<clipPath id="rev"><rect id="revr" x="400" y="-50" width="0" height="400"/></clipPath></defs>
+<g id="liq" filter="url(#goo)" fill="#fff"><text id="tb" x="200" y="190" text-anchor="middle" direction="rtl" clip-path="url(#rev)">طيبة</text><circle id="head" r="0"/><ellipse id="drop" rx="0" ry="0"/></g><g id="dots" fill="#fff"></g>
+<text id="tf" x="200" y="190" text-anchor="middle" direction="rtl" opacity="0">طِيبَة</text>
+</svg></div>
+<div id="app"><div class="wrap" style="padding-block:40px">جارٍ تحميل المتجر…</div></div>
+<nav class="tabs" id="tabs" aria-label="التنقل">
+  <a href="#home" data-tab="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
+  <a href="#favs" data-tab="favs"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>المفضلة</a>
+  <a href="#cart" data-tab="cart"><svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>السلة<span class="badge" id="badge" hidden></span></a>
+  <button type="button" data-chat="1"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>اسأل المساعد</button>
+</nav>
+<div id="ovl"></div>
+<div id="chatbox"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const K='attara-demo-v1',KD='attara-draft-v1',KL='attara-lang';
+const LANGS=[['ar','العربية','ع'],['uz','O‘zbekcha','UZ']];
+const LOC={ar:'ar-EG',uz:'uz-Latn-UZ'};
+let L='ar';try{const l=localStorage.getItem(KL);if(LANGS.some(x=>x[0]===l))L=l}catch(e){}
+const T4=(ar,uz,ru,en)=>({ar,uz,ru,en});
+const ard=n=>new Intl.NumberFormat('ar-EG').format(n);
+const G=n=>T4(`${ard(n)} جرام`,`${n} g`,`${n} г`,`${n} g`);
+const ML=n=>T4(`${ard(n)} مل`,`${n} ml`,`${n} мл`,`${n} ml`);
+const V=(k,ar,uz,ru,en)=>[k,T4(ar,uz,ru,en)];
+
+/* ---------- interface text ---------- */
+const D={
+ar:{
+cats:{spice:'بهارات',herb:'أعشاب مجففة وشاي',oil:'زيوت طبيعية',honey:'عسل',seed:'بذور وفواكه مجففة',beauty:'حناء وماء ورد وحرمل'},
+SH:{jar:'برطمان',bottle:'زجاجة',heap:'طبق مسحوق أو بذور',leaves:'أوراق',tea:'كوب',incense:'مبخرة'},
+STS:{new:'جديد',prep:'قيد التجهيز',out:'خرج للتوصيل',done:'تم التسليم'},
+cur:'ج.م',lang_btn:'اللغة',delivery_home:'توصيل للمنازل',
+hero_t:'بهارات وأعشاب وعسل <mark>أصلي</mark> من العطارة إلى بيتك',hero_p:'اختار اللي محتاجه، اعرف مكوّناته وطريقة استخدامه، واطلب بالتليفون والعنوان فقط. الدفع عند الاستلام.',hero_aria:'رفوف العطارة بالبرطمانات والبهارات',
+search:'ابحث: كمون، عسل، زيت…',search_sr:'ابحث',all:'الكل',all_products:'كل المنتجات',count:n=>`${num(n)} منتج`,
+demo_note:'نسخة تجريبية للعرض، والمنتجات والأسعار أمثلة.',owner_login:'دخول صاحب المحل',
+nav_home:'الرئيسية',nav_favs:'المفضلة',nav_cart:'السلة',nav_prof:'حسابي',tri:'بهارات · أعشاب · عسل',
+prof_t:'حسابي',prof_p:'بياناتك تُحفظ على هذا الجهاز وتُملأ تلقائياً عند الطلب.',prof_info:'بياناتي',guest:'ضيف',my_orders:'طلباتي',my_res:'حجوزاتي',no_my_orders:'لم تطلب شيئاً بعد',no_my_res:'لا توجد حجوزات',items_n:n=>`${num(n)} منتج`,nav_chat:'اسأل المساعد',
+video:'فيديو',sold_out:'نفدت الكمية',arrives:d=>`يصل ${d}`,soon:'قريباً',add_aria:'أضف إلى السلة',fav_aria:'حفظ في المفضلة',
+not_found:q=>`لم نجد "${q}"`,not_found_p:'جرّب اسماً آخر، أو اسأل المساعد إن كان المنتج سيصل قريباً.',
+favs_t:'المفضلة',favs_p:'منتجات حفظتها لتشتريها لاحقاً.',favs_empty:'لا يوجد شيء محفوظ بعد',favs_empty_p:'اضغط على القلب في أي منتج ليظهر هنا، وارجع له وقت ما تحب.',browse:'تصفح المنتجات',
+cart_t:'السلة',cart_empty:'السلة فارغة',cart_empty_p:'أضف ما تحتاجه من البهارات والأعشاب والزيوت.',gone_line:'نفد، سيُحذف من الطلب',inc:'زيادة',dec:'نقص',
+ship_t:'بيانات التوصيل',products_sum:'المنتجات',ship_fee:'التوصيل',total:'الإجمالي',
+f_name:'الاسم',f_phone:'رقم الموبايل',f_area:'المنطقة',f_area_ph:'مثال: مدينة نصر',f_addr:'العنوان بالتفصيل',f_addr_ph:'الشارع، رقم العمارة، الدور، الشقة',f_note:'ملاحظات (اختياري)',cod:'الدفع نقداً عند الاستلام',confirm:x=>`تأكيد الطلب · ${x}`,
+e_fill:'من فضلك املأ الاسم والمنطقة والعنوان.',e_phone:'رقم الموبايل غير صحيح. اكتب ١١ رقماً يبدأ بـ 01.',e_empty:'السلة لا تحتوي منتجات متوفرة.',
+done_t:'تم استلام طلبك',order_no:n=>`رقم الطلب ${n}`,done_p:(a,b,c)=>`شكراً ${a}! سيتصل بك المحل على ${b} لتأكيد موعد التوصيل. الإجمالي ${c} يُدفع عند الاستلام.`,keep:'متابعة التسوق',
+watch:'شاهد كيف يُحضَّر',preview:'معاينة: في النسخة الكاملة يكون هنا فيديو قصير مُنتَج بالذكاء الاصطناعي',replay:'إعادة المشاهدة',close:'إغلاق',
+in_stock:'متوفر',out_stock:'غير متوفر',expected:d=>`متوقع وصوله ${d}`,tbd:'موعد الوصول يُحدد قريباً',
+ing:'المكونات',use:'طريقة الاستخدام',med:'المعلومات للاستخدام العام ولا تغني عن استشارة الطبيب.',
+add_cart:x=>`أضف للسلة · ${x}`,reserve:'احجزه مسبقاً',res_t:'نحتفظ لك به ونتصل بك فور وصوله',res_ok:'تأكيد الحجز',e_res:'اكتب اسمك ورقم موبايل صحيح يبدأ بـ 01.',
+toast_added:n=>`أُضيف ${n} إلى السلة`,toast_fav:'حُفظ في المفضلة',toast_res:n=>`تم الحجز! سنتصل بك عند وصول ${n}`,toast_savefail:'تعذر الحفظ على هذا الجهاز',
+chat_name:n=>`مساعد ${n}`,chat_sub:'يرد فوراً · نسخة تجريبية',chat_ph:'اكتب سؤالك…',send:'إرسال',msg_label:'رسالتك',
+q1:'متى يصل زيت اللوز؟',q2:'هل الكركديه متوفر؟',q3:'التوصيل',q4:'مواعيد العمل',
+b_hello:n=>`أهلاً بك في ${n}! أنا المساعد الآلي للمحل. اسألني عن أي منتج، سعره، موعد وصوله، أو التوصيل.`,
+b_on:(n,p,u)=>`${n} متوفر الآن، وسعره ${p} (${u}).`,
+b_off:(n,d)=>`للأسف ${n} نفد حالياً. موعد وصوله المتوقع ${d}. تحب نحجزه لك؟ نحتفظ لك به ونتصل بك أول ما يوصل.`,
+b_off2:n=>`${n} نفد حالياً ولم يُحدَّد موعد وصوله بعد. احجزه ونتصل بك فور وصوله.`,
+b_many:'عندنا أكثر من منتج بالاسم ده، تقصد أيهم؟',b_greet:n=>`أهلاً بك في ${n}! اسألني عن أي منتج، سعره، أو موعد وصوله.`,
+b_del:(d,f)=>`${d} رسوم التوصيل ${f}، والدفع نقداً عند الاستلام.`,b_pay:'الدفع نقداً عند الاستلام.',b_tel:p=>`تقدر تكلم المحل مباشرة على الرقم ${p}.`,
+b_cat:(c,l)=>`في قسم ${c} عندنا: ${l}. عن أيها تسأل؟`,b_soldtag:' (نفد)',sep:'، ',
+b_which:'عن أي منتج تسأل؟ هذه المنتجات نفدت حالياً:',b_thx:'العفو! لو احتجت أي شيء أنا هنا.',b_unk:'لم أفهم سؤالك تماماً. اكتب اسم المنتج، أو اختر من هنا:',
+b_added:'تمام، أضفته إلى سلتك. تقدر تكمل الطلب من زر السلة.',b_ask:n=>`اكتب اسمك ورقمك لنحجز لك ${n}:`,
+b_resd:(a,n,ph,d)=>`تم الحجز يا ${a}. سنحتفظ لك بـ ${n} ونتصل بك على ${ph} ${d?'عند وصوله '+d:'فور وصوله'}.`,
+details:'التفاصيل',reserve_me:'احجزه لي',add_short:'أضف للسلة',ph_name:'الاسم',
+adm_t:'لوحة صاحب المحل',back_store:'العودة للمتجر',view_store:'عرض المتجر',pin_hint:'أدخل رمز الدخول. رمز العرض التجريبي: ١٢٣٤',pin_label:'رمز الدخول',login:'دخول',e_pin:'الرمز غير صحيح',
+st_new:'طلبات جديدة',st_rev:'إجمالي الطلبات',st_off:'منتجات نفدت',st_res:'حجوزات تنتظر',
+tab_orders:'الطلبات',tab_products:'المنتجات',tab_resv:'الحجوزات',tab_set:'الإعدادات و QR',
+order:n=>`طلب ${n}`,note_l:'ملاحظة',o_total:(a,b)=>`الإجمالي ${a} (منها توصيل ${b})`,o_status:'حالة الطلب',
+no_orders:'لا توجد طلبات بعد',no_orders_p:'جرّب: افتح المتجر، أضف منتجات للسلة، وأرسل طلباً. سيظهر هنا فوراً.',open_store:'افتح المتجر',
+add_new:'إضافة منتج جديد',price_l:'السعر',on_l:'متوفر ومعروض',off_l:'نفد، يُعرض للحجز',back_l:'يصل يوم',edit:'تعديل',del:'حذف',del_c:'تأكيد الحذف',
+deleted_p:'منتج محذوف',r_done:'تم الإبلاغ',r_wait:'بانتظار الوصول',r_at:d=>`حُجز ${d}`,r_exp:d=>`متوقع الوصول ${d}`,r_called:'تم الاتصال بالعميل',no_res:'لا توجد حجوزات',no_res_p:'عندما يسأل عميل المساعد عن منتج ناقص ويحجزه، يظهر هنا مع رقمه.',
+set_t:'بيانات المحل والمساعد',s_name:'اسم المحل',s_fee:'رسوم التوصيل',s_del:'معلومات التوصيل (يرد بها المساعد)',s_hours:'مواعيد العمل',s_tel:'رقم المحل',save:'حفظ',lang_note:l=>`النصوص تُحفظ للغة: ${l}`,
+qr_t:'رمز QR للمحل',qr_enter:'أدخل رابط المتجر',qr_url:'رابط المتجر',qr_p:'اطبع الرمز وضعه على باب المحل وعلى الرفوف وفي الأكياس. العميل يمسحه بكاميرا الموبايل ويفتح المتجر مباشرة بدون تحميل أي تطبيق.',qr_fail:'تعذر إنشاء الرمز',
+demo_t:'بيانات العرض',demo_p:'يمسح الطلبات والحجوزات ويعيد المنتجات التجريبية.',reset:'إعادة البيانات التجريبية',reset_c:'اضغط مرة أخرى للتأكيد',
+p_new:'منتج جديد',p_edit:'تعديل المنتج',p_name:'اسم المنتج',p_cat:'القسم',p_unit:'الكمية / الوزن',p_unit_ph:'مثال: ١٠٠ جرام',p_ing:'المكونات',p_use:'طريقة الاستخدام',p_kw:'كلمات يفهمها المساعد (افصل بينها بفاصلة)',p_shape:'شكل الصورة',p_color:'اللون',p_img:'أو ارفع صورة حقيقية للمنتج',p_save:'حفظ المنتج',cancel:'إلغاء',rm_img:'إزالة الصورة',e_p:'اكتب اسم المنتج وسعراً صحيحاً.',p_lang:l=>`النصوص باللغة: ${l}. غيّر اللغة من الأعلى لإضافة الترجمة.`,
+t_saved_p:'تم حفظ المنتج، وظهر في المتجر',t_del:'تم حذف المنتج',t_reset:'أُعيدت البيانات التجريبية',t_price:'تم تحديث السعر',t_on:'عاد المنتج للبيع',t_off:'أصبح المنتج غير متوفر، ويمكن للعملاء حجزه',t_back:'تم تحديث موعد الوصول',t_set:'تم حفظ الإعدادات'
+},
+uz:{
+cats:{spice:'Ziravorlar',herb:'Quritilgan o‘tlar va choylar',oil:'Tabiiy yog‘lar',honey:'Asal',seed:'Urug‘lar va quruq mevalar',beauty:'Xina, atirgul suvi, isiriq'},
+SH:{jar:'Banka',bottle:'Shisha',heap:'Likopchada kukun yoki urug‘',leaves:'Barglar',tea:'Piyola',incense:'Tutatqidon'},
+STS:{new:'Yangi',prep:'Tayyorlanmoqda',out:'Yo‘lda',done:'Topshirildi'},
+cur:'EGP',lang_btn:'Til',delivery_home:'Uyga yetkazib berish',
+hero_t:'Ziravorlar, dorivor o‘tlar va <mark>asl asal</mark>: attoriyadan uyingizgacha',hero_p:'Keragini tanlang, tarkibi va ishlatish usulini bilib oling, faqat telefon va manzil bilan buyurtma bering. To‘lov yetkazib berilganda.',hero_aria:'Attoriya javonlari: bankalar va ziravorlar',
+search:'Qidirish: zira, asal, yog‘…',search_sr:'Qidirish',all:'Hammasi',all_products:'Barcha mahsulotlar',count:n=>`${num(n)} ta mahsulot`,
+demo_note:'Namoyish uchun sinov versiyasi. Mahsulotlar va narxlar namuna.',owner_login:'Do‘kon egasi uchun kirish',
+nav_home:'Bosh sahifa',nav_favs:'Sevimlilar',nav_cart:'Savatcha',nav_prof:'Profil',tri:'Ziravorlar · O‘tlar · Asal',
+prof_t:'Profil',prof_p:'Ma’lumotlaringiz shu telefonda saqlanadi va buyurtma berganda o‘zi to‘ldiriladi.',prof_info:'Ma’lumotlarim',guest:'Mehmon',my_orders:'Buyurtmalarim',my_res:'Band qilganlarim',no_my_orders:'Hali buyurtma bermagansiz',no_my_res:'Band qilingan mahsulot yo‘q',items_n:n=>`${num(n)} ta mahsulot`,nav_chat:'Yordamchi',
+video:'Video',sold_out:'Tugagan',arrives:d=>`${d} keladi`,soon:'tez orada',add_aria:'Savatchaga qo‘shish',fav_aria:'Sevimlilarga saqlash',
+not_found:q=>`"${q}" topilmadi`,not_found_p:'Boshqa nom bilan qidiring yoki yordamchidan mahsulot qachon kelishini so‘rang.',
+favs_t:'Sevimlilar',favs_p:'Keyinroq sotib olish uchun saqlagan mahsulotlaringiz.',favs_empty:'Hali hech narsa saqlanmagan',favs_empty_p:'Istalgan mahsulotdagi yurakchani bosing, u shu yerda paydo bo‘ladi.',browse:'Mahsulotlarni ko‘rish',
+cart_t:'Savatcha',cart_empty:'Savatcha bo‘sh',cart_empty_p:'Kerakli ziravor, o‘t va yog‘larni qo‘shing.',gone_line:'Tugagan, buyurtmadan olib tashlanadi',inc:'Ko‘paytirish',dec:'Kamaytirish',
+ship_t:'Yetkazib berish ma’lumotlari',products_sum:'Mahsulotlar',ship_fee:'Yetkazib berish',total:'Jami',
+f_name:'Ismingiz',f_phone:'Telefon raqam',f_area:'Hudud',f_area_ph:'Masalan: Nasr Siti',f_addr:'To‘liq manzil',f_addr_ph:'Ko‘cha, uy raqami, qavat, xonadon',f_note:'Izoh (ixtiyoriy)',cod:'Yetkazib berilganda naqd to‘lov',confirm:x=>`Buyurtmani tasdiqlash · ${x}`,
+e_fill:'Iltimos, ism, hudud va manzilni to‘ldiring.',e_phone:'Telefon raqam noto‘g‘ri. 01 bilan boshlanuvchi 11 ta raqam yozing.',e_empty:'Savatchada mavjud mahsulot yo‘q.',
+done_t:'Buyurtmangiz qabul qilindi',order_no:n=>`Buyurtma raqami ${n}`,done_p:(a,b,c)=>`Rahmat, ${a}! Yetkazib berish vaqtini tasdiqlash uchun do‘kon ${b} raqamiga qo‘ng‘iroq qiladi. Jami ${c}, yetkazib berilganda to‘lanadi.`,keep:'Xaridni davom ettirish',
+watch:'Qanday tayyorlanishini ko‘ring',preview:'Namuna: to‘liq versiyada bu yerda sun’iy intellekt yaratgan qisqa video bo‘ladi',replay:'Qayta ko‘rish',close:'Yopish',
+in_stock:'Mavjud',out_stock:'Mavjud emas',expected:d=>`kelishi kutilmoqda: ${d}`,tbd:'kelish sanasi tez orada aniqlanadi',
+ing:'Tarkibi',use:'Ishlatish usuli',med:'Ma’lumot umumiy tanishish uchun, shifokor maslahatining o‘rnini bosmaydi.',
+add_cart:x=>`Savatchaga · ${x}`,reserve:'Oldindan band qilish',res_t:'Mahsulot kelishi bilan siz uchun saqlab qo‘yamiz va qo‘ng‘iroq qilamiz',res_ok:'Bandni tasdiqlash',e_res:'Ismingiz va 01 bilan boshlanuvchi to‘g‘ri raqamni yozing.',
+toast_added:n=>`${n} savatchaga qo‘shildi`,toast_fav:'Sevimlilarga saqlandi',toast_res:n=>`Band qilindi! ${n} kelganda qo‘ng‘iroq qilamiz`,toast_savefail:'Bu qurilmada saqlab bo‘lmadi',
+chat_name:n=>`${n} yordamchisi`,chat_sub:'Darhol javob beradi · sinov versiya',chat_ph:'Savolingizni yozing…',send:'Yuborish',msg_label:'Xabaringiz',
+q1:'Bodom yog‘i qachon keladi?',q2:'Karkade bormi?',q3:'Yetkazib berish',q4:'Ish vaqti',
+b_hello:n=>`${n}ga xush kelibsiz! Men do‘konning avtomatik yordamchisiman. Istalgan mahsulot, uning narxi, qachon kelishi yoki yetkazib berish haqida so‘rang.`,
+b_on:(n,p,u)=>`${n} hozir mavjud, narxi ${p} (${u}).`,
+b_off:(n,d)=>`Afsuski, ${n} hozir tugagan. Kutilayotgan kelish sanasi: ${d}. Band qilib qo‘yaylikmi? Kelishi bilan saqlab qo‘yamiz va sizga qo‘ng‘iroq qilamiz.`,
+b_off2:n=>`${n} hozir tugagan, kelish sanasi hali aniq emas. Band qiling, kelishi bilan xabar beramiz.`,
+b_many:'Bu nomda bir nechta mahsulot bor. Qaysi birini so‘rayapsiz?',b_greet:n=>`${n}ga xush kelibsiz! Istalgan mahsulot, narxi yoki kelish sanasi haqida so‘rang.`,
+b_del:(d,f)=>`${d} Yetkazib berish narxi ${f}, to‘lov yetkazib berilganda naqd.`,b_pay:'To‘lov yetkazib berilganda naqd pulda.',b_tel:p=>`Do‘kon bilan to‘g‘ridan-to‘g‘ri ${p} raqami orqali bog‘lanishingiz mumkin.`,
+b_cat:(c,l)=>`"${c}" bo‘limida bor: ${l}. Qaysi biri haqida so‘rayapsiz?`,b_soldtag:' (tugagan)',sep:', ',
+b_which:'Qaysi mahsulot haqida so‘rayapsiz? Hozir tugaganlar:',b_thx:'Arzimaydi! Yana savol bo‘lsa, shu yerdaman.',b_unk:'Savolingizni to‘liq tushunmadim. Mahsulot nomini yozing yoki quyidagilardan tanlang:',
+b_added:'Bo‘ldi, savatchaga qo‘shdim. Buyurtmani savatcha tugmasi orqali yakunlashingiz mumkin.',b_ask:n=>`"${n}" mahsulotini band qilish uchun ismingiz va raqamingizni yozing:`,
+b_resd:(a,n,ph,d)=>`Band qilindi, ${a}. "${n}" mahsulotini siz uchun saqlab qo‘yamiz va ${d?d+' kuni kelganda':'kelishi bilan'} ${ph} raqamiga qo‘ng‘iroq qilamiz.`,
+details:'Batafsil',reserve_me:'Band qiling',add_short:'Savatchaga',ph_name:'Ismingiz',
+adm_t:'Do‘kon egasi paneli',back_store:'Do‘konga qaytish',view_store:'Do‘konni ko‘rish',pin_hint:'Kirish kodini kiriting. Sinov kodi: 1234',pin_label:'Kirish kodi',login:'Kirish',e_pin:'Kod noto‘g‘ri',
+st_new:'Yangi buyurtmalar',st_rev:'Buyurtmalar summasi',st_off:'Tugagan mahsulotlar',st_res:'Kutilayotgan bandlar',
+tab_orders:'Buyurtmalar',tab_products:'Mahsulotlar',tab_resv:'Bandlar',tab_set:'Sozlamalar va QR',
+order:n=>`Buyurtma ${n}`,note_l:'Izoh',o_total:(a,b)=>`Jami ${a} (shundan yetkazib berish ${b})`,o_status:'Buyurtma holati',
+no_orders:'Hali buyurtmalar yo‘q',no_orders_p:'Sinab ko‘ring: do‘konni oching, savatchaga mahsulot qo‘shing va buyurtma yuboring. U shu yerda darhol paydo bo‘ladi.',open_store:'Do‘konni ochish',
+add_new:'Yangi mahsulot qo‘shish',price_l:'Narxi',on_l:'Mavjud va ko‘rsatilmoqda',off_l:'Tugagan, band qilish mumkin',back_l:'Kelish sanasi',edit:'Tahrirlash',del:'O‘chirish',del_c:'O‘chirishni tasdiqlang',
+deleted_p:'O‘chirilgan mahsulot',r_done:'Xabar berildi',r_wait:'Kelishi kutilmoqda',r_at:d=>`Band qilingan: ${d}`,r_exp:d=>`Kelishi kutilmoqda: ${d}`,r_called:'Mijozga qo‘ng‘iroq qilindi',no_res:'Bandlar yo‘q',no_res_p:'Mijoz yordamchidan tugagan mahsulot haqida so‘rab, uni band qilsa, raqami bilan shu yerda chiqadi.',
+set_t:'Do‘kon va yordamchi ma’lumotlari',s_name:'Do‘kon nomi',s_fee:'Yetkazib berish narxi',s_del:'Yetkazib berish haqida (yordamchi shu matn bilan javob beradi)',s_hours:'Ish vaqti',s_tel:'Do‘kon raqami',save:'Saqlash',lang_note:l=>`Matnlar shu til uchun saqlanadi: ${l}`,
+qr_t:'Do‘kon uchun QR-kod',qr_enter:'Do‘kon havolasini kiriting',qr_url:'Do‘kon havolasi',qr_p:'Kodni chop etib, do‘kon eshigiga, javonlarga va paketlarga yopishtiring. Mijoz telefon kamerasi bilan skaner qiladi va hech narsa yuklamasdan do‘konni ochadi.',qr_fail:'Kodni yaratib bo‘lmadi',
+demo_t:'Sinov ma’lumotlari',demo_p:'Buyurtma va bandlarni o‘chiradi, namunaviy mahsulotlarni qaytaradi.',reset:'Sinov ma’lumotlarini tiklash',reset_c:'Tasdiqlash uchun yana bosing',
+p_new:'Yangi mahsulot',p_edit:'Mahsulotni tahrirlash',p_name:'Mahsulot nomi',p_cat:'Bo‘lim',p_unit:'Miqdori / og‘irligi',p_unit_ph:'Masalan: 100 g',p_ing:'Tarkibi',p_use:'Ishlatish usuli',p_kw:'Yordamchi tushunadigan so‘zlar (vergul bilan ajrating)',p_shape:'Rasm shakli',p_color:'Rang',p_img:'Yoki mahsulotning haqiqiy rasmini yuklang',p_save:'Mahsulotni saqlash',cancel:'Bekor qilish',rm_img:'Rasmni olib tashlash',e_p:'Mahsulot nomi va to‘g‘ri narxni yozing.',p_lang:l=>`Matnlar tili: ${l}. Tarjima qo‘shish uchun yuqoridan tilni almashtiring.`,
+t_saved_p:'Mahsulot saqlandi va do‘konda chiqdi',t_del:'Mahsulot o‘chirildi',t_reset:'Sinov ma’lumotlari tiklandi',t_price:'Narx yangilandi',t_on:'Mahsulot yana sotuvda',t_off:'Mahsulot tugagan deb belgilandi, mijozlar uni band qila oladi',t_back:'Kelish sanasi yangilandi',t_set:'Sozlamalar saqlandi'
+}};
+const t=(k,...a)=>{const v=D[L][k]??D.ar[k];return typeof v==='function'?v(...a):v};
+const tr=o=>o==null?'':typeof o==='string'?o:(o[L]||o.ar||Object.values(o).find(Boolean)||'');
+const langName=()=>LANGS.find(x=>x[0]===L)[1];
+
+const CATS=['spice','herb','oil','honey','seed','beauty'];
+const CK={spice:['بهارات','توابل','ziravor','специ','приправ','spice'],herb:['اعشاب','عشب','شاي','مشروب',"o'simlik","dorivor o't","o't",'giyoh','choy','трав','чай','herb','tea'],oil:['زيت','زيوت',"yog'",'масл','oil'],honey:['عسل','asal','мед','honey'],seed:['بذور','بذر','فواكه مجففه','مجففات',"urug'",'quruq meva','семен','сухофрукт','seed','dried fruit'],beauty:['حناء','حنه','ماء ورد','حرمل','xina','atirgul','isiriq','хна','розов','гармал','henna','rose water','harmal']};
+const SHAPES=['jar','bottle','heap','leaves','tea','incense'];
+
+const P0=[
+{id:'p1',n:T4('كمون بلدي','Mahalliy zira','Зира (кумин) местная','Baladi cumin'),cat:'spice',pr:85,u:G(100),k:'heap',c:'#9C6B35',on:1,
+ ing:T4('بذور كمون مصري ١٠٠٪، بدون إضافات أو مواد حافظة.','100% Misr zirasi urug‘i, qo‘shimcha va konservantlarsiz.','Семена египетского кумина 100%, без добавок и консервантов.','100% Egyptian cumin seeds, no additives or preservatives.'),
+ use:T4('يُضاف إلى الفول والعدس والمشويات. يُحفظ في برطمان محكم بعيداً عن الرطوبة.','Ful (fasol), yasmiq va kaboblarga qo‘shiladi. Namlikdan uzoqda, zich yopiladigan bankada saqlang.','Добавляйте в фуль, чечевицу и блюда на гриле. Храните в плотно закрытой банке вдали от влаги.','Add to ful, lentils and grilled food. Keep in an airtight jar away from moisture.'),
+ kw:['كمون','zira','кумин','зира','cumin'],
+ v:[V('field','يُزرع الكمون البلدي في أراضي صعيد مصر','Mahalliy zira Yuqori Misr dalalarida yetishtiriladi','Кумин выращивают на полях Верхнего Египта','Baladi cumin is grown in the fields of Upper Egypt'),V('sun','تُجفف البذور طبيعياً تحت الشمس','Urug‘lar quyoshda tabiiy usulda quritiladi','Семена сушат на солнце естественным путём','The seeds are dried naturally in the sun'),V('grind','يُنقّى ويُطحن طازجاً في المحل حسب الطلب','Do‘konda tozalanib, buyurtmaga ko‘ra yangi tuyiladi','В магазине их очищают и мелют свежими под заказ','Cleaned and freshly ground in the shop to order'),V('dish','رشة على الفول أو العدس تعطي الطعم المصري الأصيل','Ful yoki yasmiqqa bir chimdim: asl Misr ta’mi','Щепотка в фуль или чечевицу даёт настоящий египетский вкус','A pinch on ful or lentils gives the real Egyptian taste')]},
+{id:'p2',n:T4('كركم مطحون','Tuyilgan zarchava','Куркума молотая','Ground turmeric'),cat:'spice',pr:70,u:G(100),k:'heap',c:'#D9A21B',on:1,
+ ing:T4('جذور كركم مجففة ومطحونة ١٠٠٪.','100% quritilgan va tuyilgan zarchava ildizi.','Высушенный и молотый корень куркумы 100%.','100% dried and ground turmeric root.'),
+ use:T4('للأرز والشوربة والدجاج، ويمكن إضافة رشة إلى الحليب الدافئ مع ملعقة عسل.','Guruch, sho‘rva va tovuqqa. Iliq sutga bir chimdim va bir qoshiq asal qo‘shish ham mumkin.','Для риса, супов и курицы. Можно добавить щепотку в тёплое молоко с ложкой мёда.','For rice, soups and chicken. A pinch in warm milk with a spoon of honey works too.'),
+ kw:['كركم','zarchava','куркум','turmeric']},
+{id:'p3',n:T4('فلفل أسود','Qora murch','Чёрный перец','Black pepper'),cat:'spice',pr:110,u:G(100),k:'heap',c:'#3A2E26',on:1,
+ ing:T4('حبوب فلفل أسود كاملة أو مطحونة طازجاً.','Butun yoki yangi tuyilgan qora murch donlari.','Чёрный перец горошком или свежемолотый.','Whole or freshly ground black peppercorns.'),
+ use:T4('للشوربة واللحوم والسلطات. يُطحن قبل الاستعمال ليبقى عطرياً.','Sho‘rva, go‘sht va salatlarga. Hidi ketmasligi uchun ishlatishdan oldin tuying.','Для супов, мяса и салатов. Мелите перед использованием.','For soups, meat and salads. Grind just before use.'),
+ kw:['فلفل','فلفل اسود','murch','qora murch','перец','pepper']},
+{id:'p15',n:T4('قرفة','Dolchin','Корица','Cinnamon'),cat:'spice',pr:90,u:G(100),k:'heap',c:'#8B4A22',on:1,
+ ing:T4('أعواد قرفة سيلاني أو قرفة مطحونة.','Seylon dolchini tayoqchalari yoki tuyilgan dolchin.','Палочки цейлонской корицы или молотая корица.','Ceylon cinnamon sticks or ground cinnamon.'),
+ use:T4('للحلويات والأرز باللبن والمشروبات الدافئة.','Shirinliklar, sutli guruch va iliq ichimliklarga.','Для выпечки, рисового пудинга и тёплых напитков.','For sweets, rice pudding and warm drinks.'),
+ kw:['قرفه','قرفة','dolchin','корица','cinnamon']},
+{id:'p16',n:T4('حبهان','Hil','Кардамон','Cardamom'),cat:'spice',pr:260,u:G(50),k:'heap',c:'#7E9A4E',on:1,
+ ing:T4('حبهان أخضر كامل.','Butun yashil hil.','Зелёный кардамон целиком.','Whole green cardamom.'),
+ use:T4('حبتان مع القهوة أو الشاي، ويُضاف إلى الأرز والحلويات.','Qahva yoki choyga ikki dona; guruch va shirinliklarga ham qo‘shiladi.','Два стручка в кофе или чай; также в рис и сладости.','Two pods in coffee or tea; also in rice and sweets.'),
+ kw:['حبهان','هيل','hil','кардамон','cardamom']},
+{id:'p4',n:T4('كركديه أسواني','Asvon karkadesi','Каркаде асуанский','Aswan hibiscus'),cat:'herb',pr:120,u:G(250),k:'heap',c:'#8E1B33',on:1,
+ ing:T4('زهور كركديه أسواني مجففة ١٠٠٪.','100% quritilgan Asvon karkade gullari.','Сушёные цветы асуанского каркаде 100%.','100% dried Aswan hibiscus flowers.'),
+ use:T4('ملعقتان كبيرتان لكل لتر ماء. يُنقع بارداً ٤ ساعات أو يُغلى ٥ دقائق، ويُحلى حسب الرغبة.','Bir litr suvga ikki osh qoshiq. 4 soat sovuq suvda damlang yoki 5 daqiqa qaynating, ta’bga ko‘ra shirinlang.','Две столовые ложки на литр воды. Настаивайте в холодной воде 4 часа или кипятите 5 минут, подсластите по вкусу.','Two tablespoons per litre of water. Steep cold for 4 hours or boil for 5 minutes, and sweeten to taste.'),
+ kw:['كركديه','كركاديه','karkade','каркаде','гибискус','hibiscus'],
+ v:[V('field','زهور الكركديه من حقول أسوان','Karkade gullari Asvon dalalaridan','Цветы каркаде с полей Асуана','Hibiscus flowers from the fields of Aswan'),V('sun','تُقطف الزهور وتُجفف في الشمس','Gullar terilib, quyoshda quritiladi','Цветы собирают и сушат на солнце','The flowers are picked and dried in the sun'),V('grind','تُفرز يدوياً لاختيار أفضل الزهور','Eng yaxshi gullar qo‘lda saralanadi','Лучшие цветы отбирают вручную','The best flowers are sorted by hand'),V('cup','يُنقع بارداً أو يُغلى خمس دقائق','Sovuq suvda damlanadi yoki 5 daqiqa qaynatiladi','Заваривают холодным или кипятят 5 минут','Steep it cold or boil it for five minutes')]},
+{id:'p5',n:T4('ينسون','Anis','Анис','Anise'),cat:'herb',pr:60,u:G(100),k:'heap',c:'#B49C63',on:1,
+ ing:T4('بذور ينسون مصري.','Misr anisi urug‘i.','Семена египетского аниса.','Egyptian anise seeds.'),
+ use:T4('ملعقة صغيرة في كوب ماء مغلي، تُترك ٥ دقائق ثم تُصفى.','Bir choy qoshiqni bir piyola qaynoq suvga soling, 5 daqiqadan keyin suzing.','Чайную ложку залейте стаканом кипятка, через 5 минут процедите.','One teaspoon in a cup of boiling water; leave 5 minutes, then strain.'),
+ kw:['ينسون','يانسون','anis','анис','anise']},
+{id:'p6',n:T4('نعناع مجفف','Quritilgan yalpiz','Мята сушёная','Dried mint'),cat:'herb',pr:45,u:G(50),k:'leaves',c:'#4E7D3A',on:1,
+ ing:T4('أوراق نعناع بلدي مجففة.','Quritilgan mahalliy yalpiz barglari.','Сушёные листья местной мяты.','Dried local mint leaves.'),
+ use:T4('مع الشاي أو منفرداً، ويُضاف إلى السلطات والزبادي.','Choy bilan yoki alohida damlang; salat va qatiqqa ham qo‘shiladi.','С чаем или отдельно; добавляйте в салаты и йогурт.','With tea or on its own; also good in salads and yoghurt.'),
+ kw:['نعناع','yalpiz','мят','mint']},
+{id:'p17',n:T4('بابونج','Romashka (moychechak)','Ромашка','Chamomile'),cat:'herb',pr:55,u:G(50),k:'heap',c:'#E2C35A',on:1,
+ ing:T4('زهور بابونج مجففة ١٠٠٪.','100% quritilgan romashka gullari.','Сушёные цветки ромашки 100%.','100% dried chamomile flowers.'),
+ use:T4('ملعقة صغيرة في كوب ماء مغلي، تُترك ٥ دقائق. مناسب قبل النوم.','Bir piyola qaynoq suvga bir choy qoshiq, 5 daqiqa damlang. Uxlashdan oldin yaxshi.','Чайная ложка на чашку кипятка, 5 минут. Хорошо перед сном.','One teaspoon per cup of boiling water, 5 minutes. Good before bed.'),
+ kw:['بابونج','بابونق','romashka','moychechak','ромашк','chamomile']},
+{id:'p7',n:T4('زيت حبة البركة','Sedana yog‘i','Масло чёрного тмина','Black seed oil'),cat:'oil',pr:180,u:ML(100),k:'bottle',c:'#3A331F',on:1,
+ ing:T4('زيت بذور حبة البركة معصور على البارد ١٠٠٪.','100% sovuq presslangan sedana urug‘i yog‘i.','Масло семян чёрного тмина холодного отжима 100%.','100% cold-pressed black seed oil.'),
+ use:T4('ملعقة صغيرة يومياً، أو تدليك فروة الرأس قبل الاستحمام بساعة.','Kuniga bir choy qoshiq yoki cho‘milishdan bir soat oldin bosh terisiga surting.','По чайной ложке в день или втирайте в кожу головы за час до мытья.','One teaspoon a day, or massage into the scalp an hour before washing.'),
+ kw:['زيت حبه البركه','حبه البركه','الحبه السوداء','حبه سوداء',"sedana yog'",'sedana','черного тмина','черный тмин','нигелл','black seed','nigella'],
+ v:[V('field','بذور حبة البركة السوداء','Sedananing qora urug‘lari','Чёрные семена нигеллы','The black seeds of nigella'),V('press','تُعصر على البارد لتحتفظ بفوائدها','Foydasi saqlanishi uchun sovuq usulda presslanadi','Отжимают холодным способом, чтобы сохранить пользу','Cold-pressed to keep its benefits'),V('pack','تُعبأ في زجاج داكن يحميها من الضوء','Yorug‘likdan himoya qiluvchi to‘q rangli shishaga quyiladi','Разливают в тёмное стекло, которое защищает от света','Bottled in dark glass that protects it from light'),V('cup','ملعقة صغيرة يومياً أو للشعر','Kuniga bir choy qoshiq yoki soch uchun','По чайной ложке в день или для волос','A teaspoon a day, or for the hair')]},
+{id:'p8',n:T4('زيت زيتون بكر ممتاز','Extra virgin zaytun yog‘i','Оливковое масло Extra Virgin','Extra virgin olive oil'),cat:'oil',pr:320,u:ML(500),k:'bottle',c:'#7E8C2A',on:1,
+ ing:T4('زيت زيتون بكر ممتاز، عصرة أولى.','Birinchi sovuq presslangan extra virgin zaytun yog‘i.','Оливковое масло первого отжима Extra Virgin.','Extra virgin olive oil, first press.'),
+ use:T4('للسلطات والطبخ على نار هادئة.','Salatlar va past olovda pishirish uchun.','Для салатов и готовки на слабом огне.','For salads and cooking over low heat.'),
+ kw:['زيتون','zaytun','оливк','olive']},
+{id:'p9',n:T4('زيت اللوز الحلو','Shirin bodom yog‘i','Масло сладкого миндаля','Sweet almond oil'),cat:'oil',pr:210,u:ML(100),k:'bottle',c:'#D3AE63',on:0,back:3,
+ ing:T4('زيت لوز حلو نقي معصور على البارد.','Sovuq presslangan toza shirin bodom yog‘i.','Чистое масло сладкого миндаля холодного отжима.','Pure cold-pressed sweet almond oil.'),
+ use:T4('للبشرة والشعر: بضع قطرات تُدلّك بلطف.','Teri va soch uchun: bir necha tomchini yengil uqalab surting.','Для кожи и волос: несколько капель, мягко втирая.','For skin and hair: massage in a few drops gently.'),
+ kw:['لوز','زيت اللوز','bodom','миндал','almond']},
+{id:'p10',n:T4('عسل سدر','Sidr asali','Мёд сидр','Sidr honey'),cat:'honey',pr:450,u:G(500),k:'jar',c:'#C2780F',on:1,
+ ing:T4('عسل نحل سدر طبيعي ١٠٠٪ غير مُسخّن.','100% tabiiy, qizdirilmagan sidr asali.','Натуральный мёд сидр 100%, без нагрева.','100% natural, unheated sidr honey.'),
+ use:T4('ملعقة على الريق، أو مع الشاي الدافئ وليس المغلي.','Nahorga bir qoshiq yoki iliq (qaynoq emas) choy bilan.','Ложку натощак или с тёплым, не горячим, чаем.','A spoon on an empty stomach, or with warm (not boiling) tea.'),
+ kw:['سدر','عسل','sidr','сидр'],
+ v:[V('hive','من مناحل السدر','Sidr asalarichilik xo‘jaliklaridan','С пасек сидра','From sidr apiaries'),V('press','يُفرز العسل من الشمع دون تسخين','Asal mumdan qizdirmasdan ajratiladi','Мёд отделяют от воска без нагрева','The honey is separated from the wax without heating'),V('pack','يُعبأ مباشرة في برطمانات زجاجية','To‘g‘ridan-to‘g‘ri shisha bankalarga quyiladi','Сразу разливают в стеклянные банки','Poured straight into glass jars'),V('cup','ملعقة على الريق أو مع مشروب دافئ','Nahorga bir qoshiq yoki iliq ichimlik bilan','Ложка натощак или с тёплым напитком','A spoon on an empty stomach or with a warm drink')]},
+{id:'p11',n:T4('عسل حبة البركة','Sedana asali','Мёд с цветов чёрного тмина','Black seed honey'),cat:'honey',pr:380,u:G(500),k:'jar',c:'#5C3510',on:0,back:5,
+ ing:T4('عسل نحل من رحيق زهور حبة البركة.','Sedana gullari nektaridan olingan asal.','Мёд из нектара цветов чёрного тмина.','Honey from the nectar of black seed flowers.'),
+ use:T4('ملعقة صغيرة صباحاً، ويُحفظ بعيداً عن الحرارة.','Ertalab bir choy qoshiq; issiqdan uzoqda saqlang.','Чайная ложка утром; храните вдали от тепла.','A teaspoon in the morning; keep away from heat.'),
+ kw:['عسل حبه البركه','عسل الحبه','عسل','sedana asal','мед черного тмина','мед с цветов черного тмина','black seed honey']},
+{id:'p12',n:T4('شاي أخضر بالنعناع','Yalpizli ko‘k choy','Зелёный чай с мятой','Green tea with mint'),cat:'herb',pr:90,u:T4('٢٥ كيس','25 paket','25 пакетиков','25 bags'),k:'tea',c:'#5F8A3B',on:1,
+ ing:T4('أوراق شاي أخضر مع نعناع مجفف.','Ko‘k choy barglari va quritilgan yalpiz.','Листья зелёного чая с сушёной мятой.','Green tea leaves with dried mint.'),
+ use:T4('كيس لكل كوب ماء ساخن (٨٠ درجة)، يُترك ٣ دقائق.','Bir piyola issiq suvga (80°) bir paket, 3 daqiqa damlang.','Один пакетик на чашку горячей воды (80°), 3 минуты.','One bag per cup of hot water (80°C), steep for 3 minutes.'),
+ kw:['شاي اخضر','شاي',"ko'k choy",'зеленый чай','green tea']},
+{id:'p18',n:T4('بذور الكتان','Zig‘ir urug‘i','Семена льна','Flax seeds'),cat:'seed',pr:65,u:G(250),k:'heap',c:'#8B5A2B',on:1,
+ ing:T4('بذور كتان بني نظيفة ١٠٠٪.','100% tozalangan jigarrang zig‘ir urug‘i.','Чистые коричневые семена льна 100%.','100% clean brown flax seeds.'),
+ use:T4('ملعقة على الزبادي أو الشوفان أو السلطة، ويُفضل طحنها قبل الأكل.','Qatiq, suli bo‘tqasi yoki salatga bir qoshiq; yeyishdan oldin tuygan ma’qul.','Ложку в йогурт, овсянку или салат; лучше смолоть перед едой.','A spoon on yoghurt, oats or salad; best ground before eating.'),
+ kw:['كتان','بذور الكتان',"zig'ir",'лен','льна','flax']},
+{id:'p19',n:T4('تين مجفف','Quritilgan anjir','Сушёный инжир','Dried figs'),cat:'seed',pr:140,u:G(250),k:'heap',c:'#9A6A3A',on:1,
+ ing:T4('تين مجفف طبيعياً بدون سكر مضاف.','Shakar qo‘shilmagan, tabiiy quritilgan anjir.','Инжир естественной сушки без добавленного сахара.','Naturally dried figs, no added sugar.'),
+ use:T4('يؤكل كوجبة خفيفة أو يُنقع في الماء ليلة كاملة.','Yengil tamaddi sifatida yeyiladi yoki bir kecha suvda ivitiladi.','Как перекус или замочите в воде на ночь.','Eat as a snack, or soak in water overnight.'),
+ kw:['تين','تين مجفف','anjir','инжир','fig']},
+{id:'p20',n:T4('حناء','Xina','Хна','Henna'),cat:'beauty',pr:75,u:G(100),k:'heap',c:'#6B7A2E',on:1,
+ ing:T4('أوراق حناء مطحونة ناعمة ١٠٠٪ بدون كيماويات.','100% mayda tuyilgan xina barglari, kimyoviy moddalarsiz.','Молотые листья хны 100%, без химии.','100% finely ground henna leaves, no chemicals.'),
+ use:T4('تُعجن بماء دافئ وتُترك ساعتين، ثم توضع على الشعر ساعة إلى ثلاث ساعات.','Iliq suvda qorib 2 soat qoldiring, keyin sochga 1–3 soat surting.','Замесите с тёплой водой, оставьте на 2 часа, затем нанесите на волосы на 1–3 часа.','Mix with warm water, rest 2 hours, then apply to hair for 1–3 hours.'),
+ kw:['حناء','حنه','حنا','xina','хна','henna']},
+{id:'p14',n:T4('ماء ورد','Atirgul suvi','Розовая вода','Rose water'),cat:'beauty',pr:60,u:ML(250),k:'bottle',c:'#E9A7B5',on:1,
+ ing:T4('ماء ورد مقطر طبيعي ١٠٠٪.','100% tabiiy distillangan atirgul suvi.','Натуральная дистиллированная розовая вода 100%.','100% natural distilled rose water.'),
+ use:T4('للبشرة كتونر، ونقطة في الحلويات والمشروبات.','Teri uchun tonik sifatida; shirinlik va ichimliklarga bir necha tomchi.','Как тоник для кожи; несколько капель в сладости и напитки.','As a skin toner; a few drops in sweets and drinks.'),
+ kw:['ماء ورد','ورد','atirgul','atirgul suvi','розов','rose water']},
+{id:'p13',n:T4('حرمل','Isiriq','Гармала','Harmal (Syrian rue)'),cat:'beauty',pr:50,u:G(100),k:'incense',c:'#7A5A3A',on:1,
+ ing:T4('بذور حرمل مجففة ونظيفة.','Quritilgan va tozalangan isiriq urug‘i.','Сушёные очищенные семена гармалы.','Dried, cleaned harmal seeds.'),
+ use:T4('يُبخّر على الفحم في المبخرة لتعطير البيت. لا يؤكل.','Uyni xushbo‘y qilish uchun cho‘g‘ ustida tutatiladi. Yeyilmaydi.','Окуривают на угле в курильнице. Не для еды.','Burn on charcoal to scent the home. Not for eating.'),
+ kw:['حرمل','isiriq','исирык','гармал','harmal']}
+];
+const SET0={name:T4('طِيبَة','Teba','Teba','Teba'),fee:40,
+ delivery:T4('نوصل داخل القاهرة والجيزة خلال ٢٤ إلى ٤٨ ساعة.','Qohira va Giza bo‘ylab 24–48 soat ichida yetkazamiz.','Доставляем по Каиру и Гизе за 24–48 часов.','We deliver across Cairo and Giza within 24–48 hours.'),
+ hours:T4('يومياً من ١٠ صباحاً حتى ١١ مساءً، والجمعة من ٢ ظهراً.','Har kuni 10:00 dan 23:00 gacha, juma kuni 14:00 dan.','Ежедневно с 10:00 до 23:00, в пятницу с 14:00.','Daily 10 am to 11 pm, Fridays from 2 pm.'),
+ phone:'0100 000 0000',url:'https://abubakirjahongir7-sudo.github.io/toyyibatapp/'};
+
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
+const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const UZM=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],UZW=['yakshanba','dushanba','seshanba','chorshanba','payshanba','juma','shanba'];
+const uzD=(d,o)=>[o.day?d.getDate()+'-'+UZM[d.getMonth()]:'',o.weekday?UZW[d.getDay()]:'',o.hour?pad(d.getHours())+':'+pad(d.getMinutes()):''].filter(Boolean).join(', ');
+const dfmt=(d,o)=>L==='uz'?uzD(d,o):d.toLocaleString(LOC[L],o);
+const fmtD=s=>s?dfmt(parse(s),{weekday:'long',day:'numeric',month:'long'}):'';
+const shortD=s=>s?dfmt(parse(s),{weekday:'long'}):t('soon');
+const num=n=>new Intl.NumberFormat(LOC[L]).format(n);
+const ono=n=>new Intl.NumberFormat(LOC[L],{useGrouping:false}).format(n);
+const money=n=>L==='ar'?num(n)+' ج.م':num(n)+' EGP';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nz=s=>String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[‘’ʻʼ`´']/g,'').replace(/ё/g,'е').replace(/Ё/g,'Е').toLowerCase();
+const toEn=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d]/g,'');
+const catN=id=>(D[L].cats||D.ar.cats)[id]||'';
+const allNames=p=>typeof p.n==='string'?[p.n]:Object.values(p.n||{});
+
+const seed=()=>({products:P0.map(p=>({...p,back:p.back==null?'':iso(addDays(p.back))})),settings:JSON.parse(JSON.stringify(SET0)),cart:{},favs:[],orders:[],resv:[],next:1041});
+let S=null;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!Array.isArray(S.products))S=seed();
+/* catalogue from before the new categories: take the new sample products, keep orders */
+if(S.products.some(p=>p.cat==='tea'||p.cat==='scent')){S.products=seed().products;const ids=new Set(S.products.map(p=>p.id));for(const k of Object.keys(S.cart||{}))if(!ids.has(k))delete S.cart[k];S.favs=(S.favs||[]).filter(x=>ids.has(x));try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+/* bring data saved by the Arabic-only version up to the multilingual shape */
+S.products.forEach(p=>{const o=P0.find(x=>x.id===p.id);for(const f of['n','u','ing','use'])if(typeof p[f]==='string')p[f]=o&&o[f].ar===p[f]?o[f]:{ar:p[f]};if(o&&o.v&&p.v&&typeof p.v[0][1]==='string')p.v=o.v;if(o&&(!p.kw||p.kw.length<o.kw.length))p.kw=o.kw});
+for(const f of['name','delivery','hours'])if(typeof S.settings[f]==='string')S.settings[f]=S.settings[f]===SET0[f].ar?{...SET0[f]}:{ar:S.settings[f]};
+if(!S.settings.url||S.settings.url.includes('claude.ai/artifact'))S.settings.url=SET0.url;
+if(S.settings.name&&typeof S.settings.name==='object'&&S.settings.name.ar==='عطارة الواحة')S.settings.name={...SET0.name};
+let draft={};try{draft=JSON.parse(localStorage.getItem(KD))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast(t('toast_savefail'))}};
+const saveDraft=()=>{try{localStorage.setItem(KD,JSON.stringify(draft))}catch(e){}};
+
+const ui={view:'home',cat:'all',q:'',sheet:null,qty:1,vi:-1,vt:null,res:false,chat:false,msgs:[],admin:false,atab:'orders',edit:null,form:null,del:null,reset:false,done:null,err:'',lmenu:false};
+
+/* ---------- icons ---------- */
+const ic=d=>`<svg class="ic" viewBox="0 0 24 24">${d}</svg>`;
+const I={home:ic('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),heart:ic('<path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"/>'),bag:ic('<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),chat:ic('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>'),minus:ic('<path d="M5 12h14"/>'),play:ic('<path d="M8 5l11 7-11 7z"/>'),x:ic('<path d="M6 6l12 12M18 6L6 18"/>'),search:ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),trash:ic('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),edit:ic('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),send:ic('<path d="M21 3L3 10l7 3 3 7z"/>'),check:ic('<path d="M5 12l5 5 9-10"/>'),lock:ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),truck:ic('<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'),user:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'),globe:ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18"/>')};
+const MARK='<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#80C40B"/><text x="20" y="27" text-anchor="middle" direction="rtl" font-family="Lemonada,Readex Pro,sans-serif" font-weight="700" font-size="17" fill="#fff">طة</text></svg>';
+
+/* ---------- product art ---------- */
+const shade=(h,a)=>{const n=parseInt(String(h).slice(1),16)||0,r=n>>16,g=n>>8&255,b=n&255,f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return '#'+((1<<24)|(f(r)<<16)|(f(g)<<8)|f(b)).toString(16).slice(1)};
+let gid=0;
+function artIn(k,c){
+ const id='g'+(++gid),Lc=shade(c,.35),Dc=shade(c,-.35);
+ let o=`<defs><linearGradient id="${id}" x1="0" x2="1" y1="0" y2=".3"><stop offset="0" stop-color="${Lc}"/><stop offset="1" stop-color="${Dc}"/></linearGradient></defs><ellipse cx="100" cy="180" rx="64" ry="9" fill="#000" opacity=".13"/>`;
+ if(k==='jar')o+=`<rect x="54" y="64" width="92" height="114" rx="24" fill="url(#${id})"/><rect x="60" y="44" width="80" height="24" rx="7" fill="#B8891F"/><rect x="60" y="44" width="80" height="8" rx="4" fill="#E7C56A"/><rect x="66" y="100" width="68" height="44" rx="7" fill="#F5EBD8"/><path d="M76 114h48" stroke="#6B4426" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M84 127h32" stroke="#6B4426" stroke-width="4" stroke-linecap="round" opacity=".4"/><rect x="62" y="72" width="9" height="92" rx="4.5" fill="#fff" opacity=".28"/>`;
+ else if(k==='bottle')o+=`<rect x="87" y="28" width="26" height="18" rx="4" fill="#B8891F"/><rect x="87" y="28" width="26" height="6" rx="3" fill="#E7C56A"/><path d="M90 46h20v16c0 7 28 14 28 36v68c0 8-6 13-13 13H75c-7 0-13-5-13-13V98c0-22 28-29 28-36z" fill="url(#${id})"/><rect x="70" y="108" width="60" height="42" rx="6" fill="#F5EBD8"/><path d="M80 122h40" stroke="#1F4D36" stroke-width="5" stroke-linecap="round" opacity=".75"/><path d="M87 134h26" stroke="#1F4D36" stroke-width="4" stroke-linecap="round" opacity=".4"/><rect x="70" y="92" width="8" height="74" rx="4" fill="#fff" opacity=".3"/>`;
+ else if(k==='heap'){o+=`<ellipse cx="100" cy="164" rx="78" ry="20" fill="#7A4E2C"/><ellipse cx="100" cy="159" rx="78" ry="18" fill="#A06E43"/><ellipse cx="100" cy="157" rx="64" ry="12" fill="#8A5A35"/><path d="M42 158C56 102 86 84 100 84s44 18 58 74z" fill="url(#${id})"/><path d="M70 120c10-18 20-26 30-28" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".22" fill="none"/>`;for(let i=0;i<22;i++){const x=56+(i*37)%88,y=112+(i*23)%42;if(y>160-Math.abs(x-100)*.2||y<96+Math.abs(x-100)*.6)continue;o+=`<circle cx="${x}" cy="${y}" r="${1.6+i%3*.7}" fill="${i%2?Dc:Lc}" opacity=".8"/>`}}
+ else if(k==='leaves'){for(const a of[-42,-18,6,30,52])o+=`<g transform="rotate(${a} 100 160)"><path d="M100 160C70 120 76 66 100 42c24 24 30 78 0 118z" fill="url(#${id})"/><path d="M100 156V50" stroke="${Dc}" stroke-width="2.4"/></g>`;o+=`<rect x="84" y="146" width="32" height="12" rx="4" fill="#B8891F"/>`}
+ else if(k==='tea')o+=`<ellipse cx="100" cy="168" rx="74" ry="15" fill="#E3D3B5"/><ellipse cx="100" cy="164" rx="60" ry="10" fill="#D4C19F"/><path d="M46 98h108c0 42-22 68-54 68s-54-26-54-68z" fill="#FBF6EC"/><path d="M152 106c22-2 22 34-6 34" fill="none" stroke="#E3D3B5" stroke-width="8"/><ellipse cx="100" cy="98" rx="54" ry="11" fill="url(#${id})"/><path d="M52 104c4 30 20 50 44 56" stroke="#fff" stroke-width="5" opacity=".6" fill="none" stroke-linecap="round"/><path d="M82 82c-9-12 9-18 0-32M102 80c-9-12 9-18 0-32M122 82c-9-12 9-18 0-32" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity=".35"/><path d="M106 94c8-8 20-6 24 0-8 6-18 6-24 0z" fill="${Lc}"/>`;
+ else if(k==='incense')o+=`<path d="M68 176h64l-12-24H80z" fill="#7A4E2C"/><rect x="90" y="140" width="20" height="14" fill="#8A5A35"/><path d="M54 112h92c0 22-20 32-46 32s-46-10-46-32z" fill="url(#${id})"/><path d="M60 112c0-28 18-44 40-44s40 16 40 44z" fill="#B8891F"/><path d="M60 112c0-28 18-44 40-44" fill="none" stroke="#E7C56A" stroke-width="4"/><circle cx="84" cy="98" r="4" fill="#5C3510"/><circle cx="100" cy="92" r="4" fill="#5C3510"/><circle cx="116" cy="98" r="4" fill="#5C3510"/><circle cx="100" cy="62" r="7" fill="#E7C56A"/><path d="M96 52c-10-12 8-16-2-30M108 50c-8-10 6-14-2-26" fill="none" stroke="#9A8F84" stroke-width="4" stroke-linecap="round" opacity=".55"/>`;
+ return o;
+}
+const art=(k,c)=>`<svg viewBox="0 0 200 200" aria-hidden="true">${artIn(k,c)}</svg>`;
+const pic=p=>p.img?`<img src="${esc(p.img)}" alt="">`:art(p.k,p.c);
+
+function scene(k,p){
+ const c=p.c;let o='';
+ if(k==='field'){o=`<rect width="320" height="220" fill="#D9E8C6"/><circle cx="250" cy="52" r="26" fill="#F0C14B"/><path d="M0 120q80-34 160 0t160 0v100H0z" fill="#7FA45A"/><path d="M0 150q80-26 160 0t160 0v70H0z" fill="#4E7D3A"/>`;for(let i=0;i<10;i++){const x=16+i*32,y=176+(i%2)*10;o+=`<path d="M${x} ${y+28}v-26" stroke="#2F5A2A" stroke-width="3"/><path d="M${x} ${y+14}c-10-2-12-10-12-10 8 0 12 4 12 10zM${x} ${y+10}c10-2 12-10 12-10-8 0-12 4-12 10z" fill="#3D6B33"/><circle cx="${x}" cy="${y}" r="7" fill="${c}"/>`}}
+ else if(k==='sun'){o=`<rect width="320" height="220" fill="#F4DFAE"/><g stroke="#E5A92E" stroke-width="6" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M${70+Math.cos(a*Math.PI/180)*42} ${60+Math.sin(a*Math.PI/180)*42}L${70+Math.cos(a*Math.PI/180)*56} ${60+Math.sin(a*Math.PI/180)*56}"/>`).join('')}</g><circle cx="70" cy="60" r="30" fill="#F0B83A"/><rect y="150" width="320" height="70" fill="#D7B57C"/><path d="M40 182h240l-20 26H60z" fill="#A9773F"/><path d="M52 186h216" stroke="#C99A5E" stroke-width="3"/><svg x="90" y="90" width="140" height="140" viewBox="0 0 200 200">${artIn('heap',c)}</svg>`}
+ else if(k==='grind'){o=`<rect width="320" height="220" fill="#EADBC0"/><rect y="168" width="320" height="52" fill="#8A5A35"/><rect y="164" width="320" height="8" fill="#A06E43"/><path d="M96 108h128c0 40-26 64-64 64s-64-24-64-64z" fill="#6B4426"/><path d="M96 108h128" stroke="#4E3019" stroke-width="8" stroke-linecap="round"/><ellipse cx="160" cy="110" rx="58" ry="10" fill="${c}"/><rect x="180" y="22" width="22" height="104" rx="11" transform="rotate(28 191 74)" fill="#8A5A35"/><rect x="183" y="24" width="7" height="90" rx="3.5" transform="rotate(28 191 74)" fill="#fff" opacity=".25"/>${[40,60,256,276,70,248].map((x,i)=>`<circle cx="${x}" cy="${150+i%3*6}" r="4" fill="${c}"/>`).join('')}`}
+ else if(k==='press'){o=`<rect width="320" height="220" fill="#EFE3CC"/><path d="M110 40c-26 34-38 56-38 76a38 38 0 0 0 76 0c0-20-12-42-38-76z" fill="${c}"/><path d="M92 112c0 12 6 20 14 24" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35" fill="none"/><svg x="160" y="30" width="170" height="170" viewBox="0 0 200 200">${artIn(p.k==='jar'?'jar':'bottle',c)}</svg>`}
+ else if(k==='hive'){o=`<rect width="320" height="220" fill="#F3D88A"/>`;for(let r=0;r<6;r++)for(let q=0;q<9;q++){const x=q*38+(r%2)*19,y=r*33,cl=(q*7+r*3)%5===0?'#F6E7B6':(q+r)%3?shade(c,.15):c;o+=`<path d="M${x+19} ${y}l17 10v20l-17 10-17-10V${y+10}z" fill="${cl}" stroke="#E3B23C" stroke-width="3"/>`}o+=`<g transform="translate(220 70)"><ellipse cx="0" cy="0" rx="16" ry="11" fill="#2B1F14"/><path d="M-6-10v20M2-10v20" stroke="#F0B83A" stroke-width="4"/><ellipse cx="-4" cy="-16" rx="10" ry="7" fill="#fff" opacity=".8"/><ellipse cx="8" cy="-15" rx="9" ry="6" fill="#fff" opacity=".7"/></g>`}
+ else if(k==='dish'){o=`<rect width="320" height="220" fill="#E9DAC0"/><rect y="150" width="320" height="70" fill="#C9A77A"/><ellipse cx="160" cy="164" rx="110" ry="30" fill="#F7F1E6"/><ellipse cx="160" cy="160" rx="84" ry="20" fill="#E3D3B5"/><path d="M96 156c0-30 30-46 64-46s64 16 64 46z" fill="#9A6A36"/>${Array.from({length:16},(_,i)=>`<circle cx="${110+(i*29)%100}" cy="${124+(i*17)%28}" r="3" fill="${c}"/>`).join('')}<path d="M150 118c4-6 12-6 16 0-6 4-12 4-16 0z" fill="#4E7D3A"/>`}
+ else{const kk=k==='cup'?'tea':(p.k||'jar');o=`<rect width="320" height="220" fill="#EFE3CC"/><svg x="70" y="20" width="180" height="180" viewBox="0 0 200 200">${artIn(kk,c)}</svg>`}
+ return `<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${o}</svg>`;
+}
+
+function heroArt(){
+ const g=id=>S.products.find(p=>p.id===id)||P0.find(p=>p.id===id);
+ const nest=(id,x,y,s)=>{const p=g(id);return `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 200 200">${artIn(p.k,p.c)}</svg>`};
+ return `<svg class="scene" viewBox="0 0 420 270" role="img" aria-label="${esc(t('hero_aria'))}">
+ <defs><pattern id="lat" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 1l11 11-11 11L1 12z" fill="none" stroke="#C99A2E" stroke-width="1.2" opacity=".28"/></pattern>
+ <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A6247"/><stop offset="1" stop-color="#143224"/></linearGradient></defs>
+ <path d="M30 270V128C30 62 120 20 210 20s180 42 180 108v142z" fill="url(#arch)"/>
+ <path d="M48 270V130c0-56 78-92 162-92s162 36 162 92v140z" fill="url(#lat)"/>
+ <path d="M48 270V130c0-56 78-92 162-92s162 36 162 92v140" fill="none" stroke="#C99A2E" stroke-width="2.5" opacity=".7"/>
+ <circle cx="210" cy="66" r="12" fill="#E8C66A" opacity=".85"/><circle cx="210" cy="66" r="26" fill="#E8C66A" opacity=".12"/>
+ ${nest('p10',72,70,96)}${nest('p7',164,64,100)}${nest('p11',258,70,96)}
+ <rect x="56" y="152" width="308" height="12" rx="3" fill="#6B4426"/><rect x="56" y="152" width="308" height="4" rx="2" fill="#A06E43"/><path d="M56 164h308" stroke="#000" stroke-opacity=".2" stroke-width="6"/>
+ ${nest('p1',52,158,104)}${nest('p4',158,160,104)}${nest('p2',262,158,104)}
+ <rect x="40" y="250" width="340" height="20" fill="#6B4426"/><rect x="40" y="250" width="340" height="5" fill="#A06E43"/>
+ </svg>`;
+}
+
+/* ---------- helpers ---------- */
+const byId=id=>S.products.find(p=>p.id===id);
+const cartN=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+const isFav=id=>S.favs.includes(id);
+const match=(p,q)=>!q||nz([...allNames(p),tr(p.ing),(p.kw||[]).join(' '),catN(p.cat)].join(' ')).includes(nz(q).trim());
+let tt;function toast(x){const el=document.getElementById('toast');el.textContent=x;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2400)}
+function addCart(id,q=1){const p=byId(id);if(!p||!p.on)return;S.cart[id]=(S.cart[id]||0)+q;save();toast(t('toast_added',tr(p.n)));paintNav()}
+function toggleFav(id){const i=S.favs.indexOf(id);if(i>=0)S.favs.splice(i,1);else{S.favs.push(id);toast(t('toast_fav'))}save()}
+function addRes(pid,name,phone){S.resv.unshift({id:'r'+Date.now(),pid,name,phone,at:Date.now(),done:false});save()}
+const validPhone=s=>/^01[0125]\d{8}$/.test(toEn(s));
+const dt=(ms,o)=>dfmt(new Date(ms),o);
+
+function langSw(){
+ const cur=LANGS.find(x=>x[0]===L);
+ return `<div class="lang"><button class="lbtn" data-lmenu="1" aria-haspopup="true" aria-expanded="${ui.lmenu}" aria-label="${esc(t('lang_btn'))}">${I.globe}<span>${cur[2]}</span></button>${ui.lmenu?`<div class="lmenu" role="menu">${LANGS.map(([k,n])=>`<button role="menuitem" data-lang="${k}" lang="${k}" class="${k===L?'on':''}">${n}${k===L?I.check:''}</button>`).join('')}</div>`:''}</div>`;
+}
+
+/* ---------- views ---------- */
+function card(p){
+ return `<article class="card${p.on?'':' off'}" data-open="${p.id}">
+ <div class="pic">${pic(p)}${p.v&&!p.img?`<span class="vid">${I.play}${t('video')}</span>`:''}${p.on?'':`<span class="out">${t('sold_out')}</span>`}</div>
+ <button class="fav${isFav(p.id)?' on':''}" data-fav="${p.id}" aria-label="${esc(t('fav_aria'))}">${I.heart}</button>
+ <h3>${esc(tr(p.n))}</h3><p class="unit">${esc(tr(p.u))}</p>
+ <div class="row"><b class="price">${money(p.pr)}</b>${p.on?`<button class="add" data-add="${p.id}" aria-label="${esc(t('add_aria'))}">${I.plus}</button>`:`<span class="soon">${esc(t('arrives',shortD(p.back)))}</span>`}</div>
+ </article>`;
+}
+function gridHTML(){
+ const list=S.products.filter(p=>(ui.cat==='all'||p.cat===ui.cat)&&match(p,ui.q));
+ if(!list.length)return `<div class="empty" style="grid-column:1/-1">${art('heap','#B49C63')}<h3>${esc(t('not_found',ui.q))}</h3><p>${t('not_found_p')}</p></div>`;
+ return list.map(card).join('');
+}
+function home(){
+ const st=S.settings;
+ return `<header class="top"><div class="wrap">
+  <div class="bar">${MARK}<span class="who">${I.truck}${t('delivery_home')}</span>${langSw()}</div>
+  <div class="hero hero-brand"><h1 class="wm" lang="ar"><span dir="rtl">طِيبَة</span></h1><p class="tri">${t('tri')}</p></div>
+ </div></header>
+ <main class="wrap shop">
+  <label class="search">${I.search}<span class="sr">${t('search_sr')}</span><input id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(ui.q)}" autocomplete="off"></label>
+  <div class="chips scroll" role="tablist">${['all',...CATS].map(c=>`<button class="chip${ui.cat===c?' on':''}" data-cat="${c}" role="tab" aria-selected="${ui.cat===c}">${c==='all'?t('all'):catN(c)}</button>`).join('')}</div>
+  <div class="head"><h2>${ui.cat==='all'?t('all_products'):catN(ui.cat)}</h2><small id="cnt"></small></div>
+  <div class="grid" id="grid">${gridHTML()}</div>
+  <footer class="foot"><span>${esc(tr(st.hours))}</span><span>${esc(tr(st.delivery))}</span><span>${t('demo_note')}</span><a class="btn ghost" href="#admin">${I.lock}${t('owner_login')}</a></footer>
+ </main>`;
+}
+function favs(){
+ const list=S.favs.map(byId).filter(Boolean);
+ return `<main class="wrap page"><div class="ptop"><h1>${t('favs_t')}</h1>${langSw()}</div><p class="meta">${t('favs_p')}</p>
+ <div class="grid" style="margin-top:18px">${list.length?list.map(card).join(''):`<div class="empty" style="grid-column:1/-1">${art('jar','#C2780F')}<h3>${t('favs_empty')}</h3><p>${t('favs_empty_p')}</p><p style="margin-top:16px"><a class="btn" href="#home">${t('browse')}</a></p></div>`}</div></main>`;
+}
+function profile(){
+ const nm=(draft.cName||'').trim(),STS=t('STS');
+ const ords=S.orders.map(o=>`<div class="ord"><div class="h"><b>${t('order',ono(o.id))}</b><span class="tag ${o.st==='new'?'new':''}">${STS[o.st]}</span></div><small>${dt(o.at,{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}</small><ul>${o.items.map(i=>`<li>${esc(tr(i.n))} × ${num(i.q)}</li>`).join('')}</ul><span class="tot">${t('total')}: ${money(o.total)}</span></div>`).join('');
+ const res=S.resv.map(r=>{const p=byId(r.pid);return `<div class="ord"><div class="h"><b>${esc(p?tr(p.n):t('deleted_p'))}</b><span class="tag ${r.done?'':'new'}">${r.done?t('r_done'):t('r_wait')}</span></div>${p&&p.back?`<small>${esc(t('r_exp',fmtD(p.back)))}</small>`:''}</div>`}).join('');
+ return `<main class="wrap page"><div class="ptop"><h1>${t('prof_t')}</h1>${langSw()}</div>
+ <div class="prof"><div class="av">${nm?esc(nm.slice(0,1)):I.user}</div><div><b>${esc(nm||t('guest'))}</b>${draft.cPhone?`<small dir="ltr">${esc(draft.cPhone)}</small>`:''}</div></div>
+ <div class="box"><h3>${t('prof_info')}</h3><p class="meta">${t('prof_p')}</p><div class="fields">
+ <label>${t('f_name')}<input data-d="cName" autocomplete="name" value="${esc(draft.cName)}"></label>
+ <label>${t('f_phone')}<input data-d="cPhone" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" value="${esc(draft.cPhone)}"></label>
+ <label>${t('f_area')}<input data-d="cArea" placeholder="${esc(t('f_area_ph'))}" value="${esc(draft.cArea)}"></label>
+ <label>${t('f_addr')}<textarea data-d="cAddr" rows="2" placeholder="${esc(t('f_addr_ph'))}">${esc(draft.cAddr)}</textarea></label></div></div>
+ <h2 class="sh">${t('my_orders')}</h2>${ords||`<p class="meta">${t('no_my_orders')}</p>`}
+ <h2 class="sh">${t('my_res')}</h2>${res||`<p class="meta">${t('no_my_res')}</p>`}
+ </main>`;
+}
+function cart(){
+ if(ui.done){const o=S.orders.find(x=>x.id===ui.done);return `<main class="wrap page"><div class="done">${art('jar','#C2780F')}<h1>${t('done_t')}</h1><div class="no">${t('order_no',ono(ui.done))}</div><p>${esc(t('done_p',o?o.name:'',o?o.phone:'',money(o?o.total:0)))}</p><p style="margin-top:20px"><a class="btn" href="#home">${t('keep')}</a></p></div></main>`}
+ const items=Object.entries(S.cart).map(([id,q])=>({p:byId(id),q})).filter(x=>x.p);
+ if(!items.length)return `<main class="wrap page"><div class="ptop"><h1>${t('cart_t')}</h1>${langSw()}</div><div class="empty">${art('leaves','#4E7D3A')}<h3>${t('cart_empty')}</h3><p>${t('cart_empty_p')}</p><p style="margin-top:16px"><a class="btn" href="#home">${t('browse')}</a></p></div></main>`;
+ const sub=items.reduce((a,x)=>a+x.p.pr*x.q,0),fee=+S.settings.fee||0;
+ return `<main class="wrap page"><div class="ptop"><h1>${t('cart_t')}</h1>${langSw()}</div><div class="cart"><div>
+ ${items.map(({p,q})=>`<div class="line"><div class="th">${pic(p)}</div><div><b>${esc(tr(p.n))}</b><small>${esc(tr(p.u))} · ${money(p.pr)}</small>${p.on?'':`<small class="err"> ${t('gone_line')}</small>`}</div>
+ <div class="qty"><button data-inc="${p.id}" aria-label="${esc(t('inc'))}">${I.plus}</button><span>${num(q)}</span><button data-dec="${p.id}" aria-label="${esc(t('dec'))}">${q>1?I.minus:I.trash}</button></div></div>`).join('')}
+ </div><form class="box" id="checkout" novalidate><h3>${t('ship_t')}</h3>
+ <div class="sum"><span>${t('products_sum')}</span><span>${money(sub)}</span></div><div class="sum"><span>${t('ship_fee')}</span><span>${money(fee)}</span></div><div class="sum t"><span>${t('total')}</span><span>${money(sub+fee)}</span></div>
+ <div class="fields">
+ <label>${t('f_name')}<input id="cName" data-d="cName" autocomplete="name" value="${esc(draft.cName)}" required></label>
+ <label>${t('f_phone')}<input id="cPhone" data-d="cPhone" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" value="${esc(draft.cPhone)}" required></label>
+ <label>${t('f_area')}<input id="cArea" data-d="cArea" placeholder="${esc(t('f_area_ph'))}" value="${esc(draft.cArea)}" required></label>
+ <label>${t('f_addr')}<textarea id="cAddr" data-d="cAddr" rows="2" placeholder="${esc(t('f_addr_ph'))}" required>${esc(draft.cAddr)}</textarea></label>
+ <label>${t('f_note')}<input id="cNote" data-d="cNote" value="${esc(draft.cNote)}"></label>
+ <div class="cod">${I.truck}${t('cod')}</div>
+ ${ui.err?`<p class="err" role="alert">${esc(ui.err)}</p>`:''}
+ <button class="btn full gold" type="submit">${t('confirm',money(sub+fee))}</button></div></form></div></main>`;
+}
+
+function sheet(){
+ const p=byId(ui.sheet);if(!p)return '';
+ const v=ui.vi>=0&&p.v;
+ let media=pic(p);
+ if(v){const s=p.v[Math.min(ui.vi,p.v.length-1)],end=ui.vi>=p.v.length;media=`<div class="player"><div class="segs">${p.v.map((_,i)=>`<i class="${i<ui.vi?'done':i===ui.vi?'now':''}"></i>`).join('')}</div><div class="stage">${scene(s[0],p)}</div><p class="cap">${esc(tr(s[1]))}<small>${t('preview')}</small></p>${end?`<button class="replay" data-video="${p.id}"><span>${t('replay')}</span></button>`:''}</div>`}
+ const back=p.back?t('expected',fmtD(p.back)):t('tbd');
+ return `<div class="ovl" data-close="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(tr(p.n))}">
+ <button class="x" data-close="1" aria-label="${esc(t('close'))}">${I.x}</button>
+ <div class="big">${media}</div>
+ ${p.v&&!v&&!p.img?`<button class="play" data-video="${p.id}">${I.play}${t('watch')}</button>`:''}
+ <h2>${esc(tr(p.n))}</h2><p class="meta">${catN(p.cat)} · ${esc(tr(p.u))}</p>
+ <div class="pbar"><b>${money(p.pr)}</b><span class="st ${p.on?'ok':'no'}">${p.on?t('in_stock'):t('out_stock')+' · '+esc(back)}</span></div>
+ <div class="sec"><h4>${t('ing')}</h4><p>${esc(tr(p.ing))}</p></div>
+ <div class="sec"><h4>${t('use')}</h4><p>${esc(tr(p.use))}</p></div>
+ ${['herb','oil','honey'].includes(p.cat)?`<p class="note">${t('med')}</p>`:''}
+ <div class="acts">${p.on?`<div class="qty"><button data-q="1" aria-label="${esc(t('inc'))}">${I.plus}</button><span>${num(ui.qty)}</span><button data-q="-1" aria-label="${esc(t('dec'))}">${I.minus}</button></div><button class="btn" data-sadd="${p.id}">${t('add_cart',money(p.pr*ui.qty))}</button>`:`<button class="btn gold" data-sres="1">${t('reserve')}</button>`}
+ <button class="ifav${isFav(p.id)?' on':''}" data-fav="${p.id}" aria-label="${esc(t('fav_aria'))}">${I.heart}</button></div>
+ ${!p.on&&ui.res?`<form class="mini" id="resForm" data-pid="${p.id}" novalidate><b>${t('res_t')}</b>
+ <label>${t('f_name')}<input id="sName" required></label><label>${t('f_phone')}<input id="sPhone" type="tel" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" required></label>
+ ${ui.err?`<p class="err" role="alert">${esc(ui.err)}</p>`:''}<button class="btn" type="submit">${t('res_ok')}</button></form>`:''}
+ </div></div>`;
+}
+
+/* ---------- chatbot ---------- */
+const IN={
+ greet:['سلام','مرحبا','اهلا','صباح','مساء','هاي','salom','assalom','привет','здравств','добрый','hello','hey','good morning'],
+ del:['توصيل','شحن','دليفري','طلب','يوصل','توصل','yetkaz','доставк','deliver','shipping'],
+ hours:['مواعيد','ساعات','مفتوح','تفتح','تقفل','عنوان','فين','مكان','ish vaqt','soat','ochiq','qayerda','manzil','часы','время работ','открыт','адрес','где','hours','open','address','where'],
+ pay:['دفع','فيزا','كاش','فلوس','تقسيط',"to'lov",'naqd','karta','оплат','налич','карт','pay','cash','card'],
+ tel:['صاحب','رقم','تليفون','تلفون','اتصال','واتس','موظف','telefon','raqam',"qo'ng'iroq",'aloqa','телефон','номер','позвон','связ','phone','call','contact','number'],
+ when:['امتي','متي','هيوصل','هينزل','ينزل','يرجع','متوفر','موجود','qachon','bormi','mavjud','когда','есть','наличи','when','available','in stock','back'],
+ thx:['شكرا','تسلم','مرسي','rahmat','спасибо','thank']
+};
+const score=(t0,ks)=>{let s=0;for(const k of ks.map(nz))if(k&&t0.includes(k)&&k.length>s)s=k.length;return s};
+function findP(t0){
+ const r=S.products.map(p=>[p,score(t0,[...allNames(p),...(p.kw||[])])]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ if(!r.length)return{ps:[],s:0};
+ return{ps:r.filter(x=>x[1]===r[0][1]).map(x=>x[0]),s:r[0][1]};
+}
+const DEF=()=>[t('q1'),t('q2'),t('q3'),t('q4')];
+function about(p){
+ const n=esc(tr(p.n));
+ if(p.on)return{h:t('b_on',n,money(p.pr),esc(tr(p.u))),act:[['add',p.id],['open',p.id]]};
+ if(p.back)return{h:t('b_off',n,esc(fmtD(p.back))),act:[['res',p.id]]};
+ return{h:t('b_off2',n),act:[['res',p.id]]};
+}
+function reply(raw){
+ const q=nz(raw),has=k=>IN[k].some(x=>q.includes(nz(x))),st=S.settings;
+ const {ps,s}=findP(q);
+ let cat=null,cs=0;for(const c of CATS){const v=score(q,CK[c]);if(v>cs){cs=v;cat=c}}
+ if(ps.length&&s>=cs){if(ps.length===1)return about(ps[0]);return{h:t('b_many'),ch:ps.map(p=>tr(p.n))}}
+ if(cat){const l=S.products.filter(p=>p.cat===cat);return{h:t('b_cat',catN(cat),l.map(p=>esc(tr(p.n))+(p.on?'':t('b_soldtag'))).join(t('sep'))),ch:l.map(p=>tr(p.n))}}
+ if(has('greet'))return{h:t('b_greet',esc(tr(st.name))),ch:DEF()};
+ if(has('del'))return{h:t('b_del',esc(tr(st.delivery)),money(+st.fee||0))};
+ if(has('hours'))return{h:esc(tr(st.hours))};
+ if(has('pay'))return{h:t('b_pay')};
+ if(has('tel'))return{h:t('b_tel',esc(st.phone))};
+ if(has('when'))return{h:t('b_which'),ch:S.products.filter(p=>!p.on).map(p=>tr(p.n))};
+ if(has('thx'))return{h:t('b_thx')};
+ return{h:t('b_unk'),ch:DEF()};
+}
+function chatOpen(){if(!ui.msgs.length)ui.msgs.push({w:'bot',h:t('b_hello',esc(tr(S.settings.name))),ch:DEF()});ui.chat=true;paintChat();setTimeout(()=>document.getElementById('cIn')?.focus(),50)}
+function ask(text){text=String(text).trim();if(!text)return;ui.msgs.forEach(m=>{m.ch=null});ui.msgs.push({w:'me',h:esc(text)});ui.msgs.push({w:'bot',...reply(text)});paintChat()}
+function paintChat(){
+ const box=document.getElementById('chatbox');
+ if(!ui.chat){box.innerHTML='';return}
+ box.innerHTML=`<section class="chat" role="dialog" aria-label="${esc(t('nav_chat'))}"><header>${MARK}<div><b>${esc(t('chat_name',tr(S.settings.name)))}</b><small>${t('chat_sub')}</small></div><button data-cclose="1" aria-label="${esc(t('close'))}">${I.x}</button></header>
+ <div class="msgs" id="msgs" aria-live="polite">${ui.msgs.map((m,i)=>`<div class="m ${m.w}">${m.h}${m.act?`<div class="ma">${m.act.map(([a,id])=>{const p=byId(id);if(!p)return'';return a==='add'?(p.on?`<button class="btn" data-badd="${id}">${I.plus}${t('add_short')}</button>`:''):a==='open'?`<button class="btn ghost" data-open="${id}">${t('details')}</button>`:(p.on?'':`<button class="btn gold" data-bres="${id}">${t('reserve_me')}</button>`)}).join('')}</div>`:''}${m.form?`<form id="bForm" data-pid="${m.form}" novalidate><input id="bName" placeholder="${esc(t('ph_name'))}" aria-label="${esc(t('f_name'))}" required><input id="bPhone" type="tel" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" aria-label="${esc(t('f_phone'))}" required>${m.err?`<span class="err">${esc(m.err)}</span>`:''}<button class="btn" type="submit">${t('res_ok')}</button></form>`:''}</div>${m.ch&&m.ch.length?`<div class="cchips">${m.ch.map(c=>`<button data-ask="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}`).join('')}</div>
+ <form class="inp" id="cForm"><label class="sr" for="cIn">${t('msg_label')}</label><input id="cIn" placeholder="${esc(t('chat_ph'))}" autocomplete="off"><button type="submit" aria-label="${esc(t('send'))}">${I.send}</button></form></section>`;
+ const ms=document.getElementById('msgs');ms.scrollTop=ms.scrollHeight;
+}
+
+/* ---------- admin ---------- */
+function admin(){
+ const top=`<div class="bar">${MARK}<b>${esc(tr(S.settings.name))}</b><a href="#home">${ui.admin?t('view_store'):t('back_store')}</a>${langSw()}</div>`;
+ if(!ui.admin)return `<header class="adm"><div class="wrap">${top}</div></header>
+ <main class="wrap"><div class="gate">${I.lock}<h1 style="font-size:30px;margin-top:8px">${t('adm_t')}</h1><p class="hint">${t('pin_hint')}</p>
+ <form id="gate" novalidate><input id="pin" type="password" inputmode="numeric" maxlength="4" aria-label="${esc(t('pin_label'))}" autocomplete="off">${ui.err?`<p class="err">${esc(ui.err)}</p>`:''}<button class="btn" type="submit">${t('login')}</button></form></div></main>`;
+ const STS=t('STS'),cur=t('cur');
+ const nw=S.orders.filter(o=>o.st==='new').length,rev=S.orders.reduce((a,o)=>a+o.total,0),off=S.products.filter(p=>!p.on).length,rs=S.resv.filter(r=>!r.done).length;
+ const tabs=[['orders',t('tab_orders'),nw],['products',t('tab_products'),0],['resv',t('tab_resv'),rs],['settings',t('tab_set'),0]];
+ let body='';
+ if(ui.atab==='orders')body=S.orders.length?S.orders.map(o=>`<div class="ord"><div class="h"><b>${t('order',ono(o.id))}</b><span class="tag ${o.st==='new'?'new':''}">${STS[o.st]}</span></div>
+  <small>${dt(o.at,{weekday:'long',hour:'numeric',minute:'2-digit',day:'numeric',month:'long'})}</small>
+  <div><b>${esc(o.name)}</b> · <span dir="ltr">${esc(o.phone)}</span></div><div>${esc(o.area)}, ${esc(o.addr)}${o.note?' · '+t('note_l')+': '+esc(o.note):''}</div>
+  <ul>${o.items.map(i=>`<li>${esc(tr(i.n))} × ${num(i.q)} = ${money(i.pr*i.q)}</li>`).join('')}</ul>
+  <div class="h"><span class="tot">${t('o_total',money(o.total),money(o.fee))}</span><label class="sr" for="st-${o.id}">${t('o_status')}</label><select id="st-${o.id}" data-st="${o.id}">${Object.entries(STS).map(([k,v])=>`<option value="${k}"${o.st===k?' selected':''}>${v}</option>`).join('')}</select></div></div>`).join(''):`<div class="empty">${art('tea','#5F8A3B')}<h3>${t('no_orders')}</h3><p>${t('no_orders_p')}</p><p style="margin-top:14px"><a class="btn" href="#home">${t('open_store')}</a></p></div>`;
+ if(ui.atab==='products')body=(ui.form?pform():`<div class="btns" style="margin:0 0 14px"><button class="btn gold" data-new="1">${I.plus}${t('add_new')}</button></div>`)+S.products.map(p=>`<div class="prow"><div class="th">${pic(p)}</div><div><b>${esc(tr(p.n))}</b><small>${catN(p.cat)} · ${esc(tr(p.u))}</small></div>
+  <label class="pr">${t('price_l')} (${cur})<input id="pr-${p.id}" data-pr="${p.id}" type="number" min="0" inputmode="numeric" value="${p.pr}"></label>
+  <div class="stk"><label class="sw"><input id="on-${p.id}" type="checkbox" data-on="${p.id}"${p.on?' checked':''}><span></span>${p.on?t('on_l'):t('off_l')}</label>${p.on?'':`<label>${t('back_l')}<input id="bk-${p.id}" type="date" data-bk="${p.id}" value="${esc(p.back)}"></label>`}</div>
+  <div class="ops"><button data-edit="${p.id}" aria-label="${esc(t('edit'))}">${I.edit}</button><button data-del="${p.id}" class="${ui.del===p.id?'arm':''}" aria-label="${esc(t('del'))}">${ui.del===p.id?t('del_c'):I.trash}</button></div></div>`).join('');
+ if(ui.atab==='resv')body=S.resv.length?S.resv.map(r=>{const p=byId(r.pid);return `<div class="ord"><div class="h"><b>${esc(p?tr(p.n):t('deleted_p'))}</b><span class="tag ${r.done?'':'new'}">${r.done?t('r_done'):t('r_wait')}</span></div><div>${esc(r.name)} · <span dir="ltr">${esc(r.phone)}</span></div><small>${t('r_at',dt(r.at,{weekday:'long',hour:'numeric',minute:'2-digit'}))}${p&&p.back?' · '+esc(t('r_exp',fmtD(p.back))):''}</small>${r.done?'':`<div><button class="btn ghost" data-rdone="${r.id}">${I.check}${t('r_called')}</button></div>`}</div>`}).join(''):`<div class="empty">${art('bottle','#D3AE63')}<h3>${t('no_res')}</h3><p>${t('no_res_p')}</p></div>`;
+ if(ui.atab==='settings')body=`<form class="panel" id="setForm" novalidate><h3>${t('set_t')}</h3><p class="hint" style="margin:-6px 0 12px">${esc(t('lang_note',langName()))}</p><div class="fgrid">
+  <label>${t('s_name')}<input id="sStore" value="${esc(tr(S.settings.name))}"></label><label>${t('s_fee')} (${cur})<input id="sFee" type="number" min="0" value="${esc(S.settings.fee)}"></label>
+  <label class="wide">${t('s_del')}<input id="sDel" value="${esc(tr(S.settings.delivery))}"></label>
+  <label class="wide">${t('s_hours')}<input id="sHours" value="${esc(tr(S.settings.hours))}"></label>
+  <label>${t('s_tel')}<input id="sTel" dir="ltr" value="${esc(S.settings.phone)}"></label></div>
+  <div class="btns"><button class="btn" type="submit">${t('save')}</button></div></form>
+  <div class="panel"><h3>${t('qr_t')}</h3><div class="qrbox"><div id="qr">${t('qr_enter')}</div><div><label>${t('qr_url')}<input id="qUrl" dir="ltr" value="${esc(S.settings.url)}" placeholder="https://..."></label><p class="hint" style="margin-top:8px">${t('qr_p')}</p></div></div></div>
+  <div class="panel"><h3>${t('demo_t')}</h3><p class="hint">${t('demo_p')}</p><div class="btns"><button class="btn ghost" data-reset="1" style="${ui.reset?'background:var(--red);color:#fff':''}">${ui.reset?t('reset_c'):t('reset')}</button></div></div>`;
+ return `<header class="adm"><div class="wrap">${top}<h1>${t('adm_t')}</h1>
+ <div class="stats"><div class="stat"><b>${num(nw)}</b><span>${t('st_new')}</span></div><div class="stat"><b>${money(rev)}</b><span>${t('st_rev')}</span></div><div class="stat"><b>${num(off)}</b><span>${t('st_off')}</span></div><div class="stat"><b>${num(rs)}</b><span>${t('st_res')}</span></div></div></div></header>
+ <main class="wrap"><div class="atabs scroll">${tabs.map(([k,n,c])=>`<button data-atab="${k}" class="${ui.atab===k?'on':''}">${n}${c?`<span class="n">${num(c)}</span>`:''}</button>`).join('')}</div>${body}</main>`;
+}
+function pform(){
+ const f=ui.form,ph=k=>f.ph&&f.ph[k]?` placeholder="${esc(f.ph[k])}"`:'';
+ return `<div class="panel"><h3>${ui.edit==='new'?t('p_new'):t('p_edit')}</h3><p class="hint" style="margin:-6px 0 12px">${esc(t('p_lang',langName()))}</p><div class="fgrid">
+ <div class="prev" id="prev">${f.img?`<img src="${esc(f.img)}" alt="">`:art(f.k,f.c)}</div>
+ <label>${t('p_name')}<input id="fN" data-f="n" value="${esc(f.n)}"${ph('n')}></label>
+ <label>${t('p_cat')}<select id="fCat" data-f="cat">${CATS.map(c=>`<option value="${c}"${f.cat===c?' selected':''}>${catN(c)}</option>`).join('')}</select></label>
+ <label>${t('price_l')} (${t('cur')})<input id="fPr" data-f="pr" type="number" min="0" inputmode="numeric" value="${esc(f.pr)}"></label>
+ <label>${t('p_unit')}<input id="fU" data-f="u" value="${esc(f.u)}"${f.ph&&f.ph.u?ph('u'):` placeholder="${esc(t('p_unit_ph'))}"`}></label>
+ <label class="wide">${t('p_ing')}<textarea id="fIng" data-f="ing" rows="2"${ph('ing')}>${esc(f.ing)}</textarea></label>
+ <label class="wide">${t('p_use')}<textarea id="fUse" data-f="use" rows="2"${ph('use')}>${esc(f.use)}</textarea></label>
+ <label class="wide">${t('p_kw')}<input id="fKw" data-f="kw" value="${esc(f.kw)}"></label>
+ <label>${t('p_shape')}<select id="fK" data-f="k">${SHAPES.map(k=>`<option value="${k}"${f.k===k?' selected':''}>${t('SH')[k]}</option>`).join('')}</select></label>
+ <label>${t('p_color')}<input id="fC" data-f="c" type="color" value="${esc(f.c)}"></label>
+ <label class="wide">${t('p_img')}<input id="fImg" type="file" accept="image/*"></label>
+ </div>${ui.err?`<p class="err">${esc(ui.err)}</p>`:''}<div class="btns"><button class="btn" data-psave="1">${t('p_save')}</button><button class="btn ghost" data-pcancel="1">${t('cancel')}</button>${f.img?`<button class="btn ghost" data-noimg="1">${t('rm_img')}</button>`:''}</div></div>`;
+}
+function drawQR(){
+ const el=document.getElementById('qr'),u=(document.getElementById('qUrl')||{}).value||'';
+ if(!el)return;el.innerHTML='';
+ if(!/^https?:\/\//.test(u.trim())){el.textContent=t('qr_enter');return}
+ try{new QRCode(el,{text:u.trim(),width:160,height:160,colorDark:'#1F4D36',colorLight:'#ffffff'})}catch(e){el.textContent=t('qr_fail')}
+}
+
+/* ---------- paint ---------- */
+function paintNav(){
+ const nav=document.getElementById('tabs'),n=cartN();
+ nav.setAttribute('aria-label',t('nav_home'));
+ const it=(v,ic,l)=>`<a href="#${v}" class="${ui.view===v?'on':''}"${ui.view===v?' aria-current="page"':''}><span class="bub">${ic}${v==='cart'&&n?`<span class="badge">${num(n)}</span>`:''}</span><span>${l}</span></a>`;
+ const html=it('home',I.home,t('nav_home'))+it('favs',I.heart,t('nav_favs'))+it('cart',I.bag,t('nav_cart'))+it('profile',I.user,t('nav_prof'))+`<button type="button" data-chat="1"><span class="bub">${I.chat}</span><span>${t('nav_chat')}</span></button>`;
+ if(!nav.querySelector('.tabrow'))nav.innerHTML=POOL;
+ const row=nav.querySelector('.tabrow');if(row.dataset.h!==html){row.innerHTML=html;row.dataset.h=html}
+ const ic={home:I.home,favs:I.heart,cart:I.bag,profile:I.user}[ui.view],bi=nav.querySelector('.ball .bi'),bh=ic?ic+(ui.view==='cart'&&n?`<span class="badge">${num(n)}</span>`:''):'';
+ PF.icon=bh;
+ nav.querySelector('.ball').hidden=!ic;
+ nav.hidden=ui.view==='admin';
+ poolAim();
+ document.body.style.paddingBottom=ui.view==='admin'?'24px':'';
+}
+/* ---------- floating ball in the bottom bar ---------- */
+const POOL=`<svg class="wbody" aria-hidden="true"><defs><clipPath id="wclip"><path id="wcp"/></clipPath>
+<radialGradient id="wg1" cx=".92" cy="0" r=".75"><stop offset="0" stop-color="#3A7A22"/><stop offset=".45" stop-color="#2F611D" stop-opacity=".6"/><stop offset="1" stop-color="#2F611D" stop-opacity="0"/></radialGradient>
+<radialGradient id="wg2" cx=".1" cy="1" r=".7"><stop offset="0" stop-color="#4F7F3C"/><stop offset="1" stop-color="#45713B" stop-opacity="0"/></radialGradient>
+<radialGradient id="wg3" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#214E22"/><stop offset="1" stop-color="#214E22" stop-opacity="0"/></radialGradient>
+<linearGradient id="wg4" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity=".09"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<g clip-path="url(#wclip)"><rect id="wr0" fill="#05271C"/><rect id="wr1" fill="url(#wg1)"/><rect id="wr2" fill="url(#wg2)"/><rect id="wr3" fill="url(#wg3)"/><rect id="wr4" fill="url(#wg4)"/></g></svg>
+<div class="ball" aria-hidden="true"><span class="bi"></span></div>
+<svg class="wline" aria-hidden="true"><path id="wl2" fill="none" stroke="#B8F55A" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><path id="wl" fill="none" stroke="#C9F77A" stroke-width="1.8" stroke-linecap="round"/></svg>
+<div class="tabrow"></div>`;
+const PF={c:null,v:0,to:0,last:0,raf:0,from:0,sw:-9};
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function poolAim(){
+ const nav=document.getElementById('tabs'),on=nav.querySelector('.tabrow .on');
+ if(nav.hidden||!on)return;
+ const x=on.offsetLeft+on.offsetWidth/2;
+ if(PF.c==null||still.matches){PF.c=PF.to=PF.from=x;PF.v=0;PF.sw=-9}
+ else if(Math.abs(x-PF.to)>1){PF.from=PF.to;PF.to=x;PF.sw=performance.now()/1000}
+ if(!PF.raf)PF.raf=requestAnimationFrame(poolTick);
+}
+function poolTick(ts){
+ PF.raf=0;const nav=document.getElementById('tabs');if(!nav||nav.hidden)return;
+ const dt=Math.min(.033,PF.last?(ts-PF.last)/1000:.016);PF.last=ts;
+ if(!still.matches){const a=230*(PF.to-PF.c)-30*PF.v;PF.v+=a*dt;PF.c+=PF.v*dt}else{PF.c=PF.to;PF.v=0}
+ const busy=Math.abs(PF.to-PF.c)>.3||Math.abs(PF.v)>2||performance.now()/1000-PF.sw<.7;
+ if(!busy){PF.c=PF.to;PF.v=0}
+ poolDraw(performance.now()/1000);
+ if(busy)PF.raf=requestAnimationFrame(poolTick);
+}
+/* flat bar with a smooth hill that rises behind the active tab; the lime circle sits in the hill */
+function poolDraw(now){
+ const nav=document.getElementById('tabs'),W=Math.round(nav.clientWidth),H=nav.clientHeight+30,y0=30,R=26,HB=26,HW=66,c=PF.c;
+ let d='';
+ for(let x=0;x<=W;x+=2){const dx=Math.abs(x-c);const y=dx<HW?y0-HB*(1+Math.cos(Math.PI*dx/HW))/2:y0;d+=(x?'L':'M')+x+' '+y.toFixed(2)}
+ d+=`L${W} ${y0}`;
+ nav.querySelector('#wl').setAttribute('d',d);nav.querySelector('#wl2').setAttribute('d',d);
+ nav.querySelector('#wcp').setAttribute('d',d+`L${W} ${H}L0 ${H}Z`);
+ for(let i=0;i<5;i++){const q=nav.querySelector('#wr'+i);q.setAttribute('width',W);q.setAttribute('height',H)}
+ /* circle: shrinks away at the old tab, then pops up at the new one */
+ const k=now-PF.sw,back=p=>{const s=1.7;p-=1;return p*p*((s+1)*p+s)+1};
+ let x=PF.to,sc=1;
+ if(k<.14){x=PF.from;sc=1-k/.14}else if(k<.28){sc=0}else if(k<.6){sc=back((k-.28)/.32)}
+ const b=nav.querySelector('.ball');
+ b.style.transform=`translate(${(x-R).toFixed(1)}px,${(11-R).toFixed(1)}px) scale(${Math.max(0,sc).toFixed(3)})`;
+ b.firstElementChild.style.transform='';
+ const bi=b.firstElementChild;if(PF.icon!=null&&k>=.14&&bi.dataset.h!==PF.icon){bi.innerHTML=PF.icon;bi.dataset.h=PF.icon}
+ const nb=nav.querySelector('.tabrow .on .bub');if(nb)nb.style.visibility=k<.3?'visible':'hidden';
+}
+addEventListener('resize',()=>{PF.c=null;poolAim()});
+function paintSheet(){document.getElementById('ovl').innerHTML=ui.sheet?sheet():'';document.body.style.overflow=ui.sheet||(ui.chat&&innerWidth<760)?'hidden':''}
+function applyLang(){const r=document.documentElement;r.lang=L;r.dir=L==='ar'?'rtl':'ltr';document.title=tr(S.settings.name)}
+function render(){
+ applyLang();
+ const app=document.getElementById('app');
+ app.innerHTML=ui.view==='favs'?favs():ui.view==='cart'?cart():ui.view==='profile'?profile():ui.view==='admin'?admin():home();
+ paintNav();paintSheet();
+ if(ui.view==='admin'&&ui.admin&&ui.atab==='settings')drawQR();
+ const c=document.getElementById('cnt');if(c)c.textContent=t('count',document.querySelectorAll('#grid .card').length);
+}
+function setLang(l){L=l;try{localStorage.setItem(KL,l)}catch(e){}ui.lmenu=false;ui.msgs=[];ui.err='';if(ui.form&&ui.edit)loadForm(ui.edit);render();if(ui.chat)chatOpen()}
+function route(){const h=location.hash.slice(1);ui.view=['favs','cart','admin','profile'].includes(h)?h:'home';ui.done=null;ui.err='';ui.sheet=null;ui.lmenu=false;stopVid();render();scrollTo(0,0)}
+function stopVid(){clearInterval(ui.vt);ui.vt=null;ui.vi=-1}
+function playVid(id){stopVid();ui.vi=0;paintSheet();const p=byId(id);ui.vt=setInterval(()=>{ui.vi++;if(ui.vi>=p.v.length){clearInterval(ui.vt);ui.vt=null;ui.vi=p.v.length}paintSheet()},3400)}
+function openP(id){ui.sheet=id;ui.qty=1;ui.res=false;ui.err='';stopVid();paintSheet()}
+const own=(o,l)=>o&&typeof o==='object'?(o[l]||''):(l==='ar'?o||'':'');
+function loadForm(id){
+ if(id==='new'){ui.form={n:'',cat:'spice',pr:'',u:'',ing:'',use:'',kw:'',k:'jar',c:'#9C6B35',img:''};return}
+ const p=byId(id);
+ ui.form={n:own(p.n,L),cat:p.cat,pr:p.pr,u:own(p.u,L),ing:own(p.ing,L),use:own(p.use,L),kw:(p.kw||[]).join(', '),k:p.k,c:p.c,img:p.img||'',ph:{n:tr(p.n),u:tr(p.u),ing:tr(p.ing),use:tr(p.use)}};
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ if(ui.lmenu&&!e.target.closest('.lang')){ui.lmenu=false;render()}
+ const el=e.target.closest('button,a,[data-open],.ovl');if(!el)return;const d=el.dataset;
+ if(d.lmenu){ui.lmenu=!ui.lmenu;render();return}
+ if(d.lang){setLang(d.lang);return}
+ if(d.fav){e.stopPropagation();toggleFav(d.fav);render();return}
+ if(d.add){addCart(d.add);return}
+ if(d.cat){ui.cat=d.cat;render();return}
+ if(d.video){playVid(d.video);return}
+ if(d.q){ui.qty=Math.max(1,ui.qty+ +d.q);paintSheet();return}
+ if(d.sadd){addCart(d.sadd,ui.qty);ui.sheet=null;stopVid();paintSheet();return}
+ if(d.sres){ui.res=true;ui.err='';paintSheet();setTimeout(()=>document.getElementById('sName')?.focus(),30);return}
+ if(d.close){if(el.classList.contains('ovl')&&e.target!==el)return;ui.sheet=null;stopVid();paintSheet();return}
+ if(d.open){if(ui.chat&&innerWidth<760){ui.chat=false;paintChat()}openP(d.open);return}
+ if(d.inc){S.cart[d.inc]++;save();render();return}
+ if(d.dec){if(S.cart[d.dec]>1)S.cart[d.dec]--;else delete S.cart[d.dec];save();render();return}
+ if(d.chat){chatOpen();paintSheet();return}
+ if(d.cclose){ui.chat=false;paintChat();paintSheet();return}
+ if(d.ask){ask(d.ask);return}
+ if(d.badd){addCart(d.badd);ui.msgs.push({w:'bot',h:t('b_added')});paintChat();return}
+ if(d.bres){ui.msgs.forEach(m=>{m.form=null;m.ch=null});const p=byId(d.bres);ui.msgs.push({w:'bot',h:t('b_ask',esc(tr(p.n))),form:d.bres});paintChat();setTimeout(()=>document.getElementById('bName')?.focus(),30);return}
+ if(d.atab){ui.atab=d.atab;ui.form=null;ui.del=null;ui.reset=false;ui.err='';render();return}
+ if(d.new){ui.edit='new';ui.err='';loadForm('new');render();return}
+ if(d.edit){ui.edit=d.edit;ui.err='';loadForm(d.edit);render();scrollTo(0,document.querySelector('.atabs').offsetTop);return}
+ if(d.pcancel){ui.form=null;ui.edit=null;ui.err='';render();return}
+ if(d.noimg){ui.form.img='';render();return}
+ if(d.psave){const f=ui.form,old=ui.edit==='new'?null:byId(ui.edit);
+  if(!(f.n.trim()||(old&&tr(old.n)))||!(+toEn(f.pr)>0)){ui.err=t('e_p');render();return}
+  const put=(o,v)=>{const r=o&&typeof o==='object'?{...o}:o?{ar:o}:{};if(v.trim())r[L]=v.trim();return r};
+  const o={cat:f.cat,pr:+toEn(f.pr),kw:f.kw.split(/[,،]/).map(s=>s.trim()).filter(Boolean),k:f.k,c:f.c,img:f.img,n:put(old&&old.n,f.n),u:put(old&&old.u,f.u),ing:put(old&&old.ing,f.ing),use:put(old&&old.use,f.use)};
+  if(!old)S.products.unshift({id:'p'+Date.now(),on:1,back:'',...o});else Object.assign(old,o);
+  save();toast(t('t_saved_p'));ui.form=null;ui.edit=null;ui.err='';render();return}
+ if(d.del){if(ui.del===d.del){S.products=S.products.filter(p=>p.id!==d.del);delete S.cart[d.del];S.favs=S.favs.filter(x=>x!==d.del);ui.del=null;save();toast(t('t_del'))}else ui.del=d.del;render();return}
+ if(d.rdone){const r=S.resv.find(x=>x.id===d.rdone);if(r)r.done=true;save();render();return}
+ if(d.reset){if(ui.reset){S=seed();save();draft={};saveDraft();ui.reset=false;toast(t('t_reset'))}else ui.reset=true;render();return}
+});
+document.addEventListener('input',e=>{
+ const x=e.target;
+ if(x.id==='q'){ui.q=x.value;document.getElementById('grid').innerHTML=gridHTML();const c=document.getElementById('cnt');if(c)c.textContent=t('count',document.querySelectorAll('#grid .card').length);return}
+ if(x.dataset.d){draft[x.dataset.d]=x.value;saveDraft();return}
+ if(x.dataset.f&&ui.form){ui.form[x.dataset.f]=x.value;if(x.dataset.f==='k'||x.dataset.f==='c'){const pv=document.getElementById('prev');if(pv&&!ui.form.img)pv.innerHTML=art(ui.form.k,ui.form.c)}return}
+ if(x.id==='qUrl'){drawQR();return}
+});
+document.addEventListener('change',e=>{
+ const x=e.target,d=x.dataset;
+ if(d.pr){const v=+toEn(x.value);if(v>0){byId(d.pr).pr=v;save();toast(t('t_price'))}return}
+ if(d.on){const p=byId(d.on);p.on=x.checked?1:0;if(!p.on&&!p.back)p.back=iso(addDays(3));if(!p.on)delete S.cart[p.id];save();toast(p.on?t('t_on'):t('t_off'));render();return}
+ if(d.bk){byId(d.bk).back=x.value;save();toast(t('t_back'));return}
+ if(d.st){const o=S.orders.find(y=>y.id===+d.st);if(o){o.st=x.value;save();render()}return}
+ if(x.id==='qUrl'){S.settings.url=x.value.trim();save();return}
+ if(x.id==='fImg'&&x.files&&x.files[0]){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);ui.form.img=cv.toDataURL('image/jpeg',.82);render()};im.src=r.result};r.readAsDataURL(x.files[0]);return}
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target;
+ if(f.id==='cForm'){const i=document.getElementById('cIn');ask(i.value);document.getElementById('cIn')?.focus();return}
+ if(f.id==='gate'){if(toEn(document.getElementById('pin').value)==='1234'){ui.admin=true;ui.err=''}else ui.err=t('e_pin');render();return}
+ if(f.id==='checkout'){
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('cName')||!v('cArea')||!v('cAddr')){ui.err=t('e_fill');render();return}
+  if(!validPhone(v('cPhone'))){ui.err=t('e_phone');render();return}
+  const items=Object.entries(S.cart).map(([id,q])=>({p:byId(id),q})).filter(x=>x.p&&x.p.on).map(({p,q})=>({id:p.id,n:p.n,pr:p.pr,q}));
+  if(!items.length){ui.err=t('e_empty');render();return}
+  const sub=items.reduce((a,i)=>a+i.pr*i.q,0),fee=+S.settings.fee||0,id=S.next++;
+  S.orders.unshift({id,items,sub,fee,total:sub+fee,name:v('cName'),phone:toEn(v('cPhone')),area:v('cArea'),addr:v('cAddr'),note:v('cNote'),at:Date.now(),st:'new',lang:L});
+  S.cart={};save();draft={cName:draft.cName,cPhone:draft.cPhone,cArea:draft.cArea,cAddr:draft.cAddr};saveDraft();ui.err='';ui.done=id;render();scrollTo(0,0);return}
+ if(f.id==='resForm'){const n=document.getElementById('sName').value.trim(),ph=document.getElementById('sPhone').value;
+  if(!n||!validPhone(ph)){ui.err=t('e_res');paintSheet();return}
+  const p=byId(f.dataset.pid);addRes(p.id,n,toEn(ph));ui.res=false;ui.err='';paintSheet();toast(t('toast_res',tr(p.n)));return}
+ if(f.id==='bForm'){const n=document.getElementById('bName').value.trim(),ph=document.getElementById('bPhone').value,m=ui.msgs.find(y=>y.form===f.dataset.pid);
+  if(!n||!validPhone(ph)){if(m)m.err=t('e_res');paintChat();return}
+  const p=byId(f.dataset.pid);addRes(p.id,n,toEn(ph));if(m){m.form=null;m.err=null}
+  ui.msgs.push({w:'bot',h:t('b_resd',esc(n),esc(tr(p.n)),esc(toEn(ph)),p.back?esc(fmtD(p.back)):''),ch:[t('q3'),t('q4')]});paintChat();return}
+ if(f.id==='setForm'){const g=id=>document.getElementById(id).value.trim();const st=S.settings;
+  st.fee=+toEn(g('sFee'))||0;st.phone=g('sTel');
+  for(const[k,id]of[['name','sStore'],['delivery','sDel'],['hours','sHours']]){if(typeof st[k]!=='object')st[k]={ar:st[k]};if(g(id)||k!=='name')st[k][L]=g(id)}
+  save();toast(t('t_set'));render();return}
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(ui.lmenu){ui.lmenu=false;render()}else if(ui.sheet){ui.sheet=null;stopVid();paintSheet()}else if(ui.chat){ui.chat=false;paintChat();paintSheet()}}});
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows('#app',S.products.map(p=>({[t('p_name')]:tr(p.n),[t('p_cat')]:catN(p.cat),[t('price_l')]:money(p.pr),[t('p_unit')]:tr(p.u),[t('in_stock')]:p.on?t('in_stock'):t('out_stock'),[t('ing')]:tr(p.ing),[t('use')]:tr(p.use)}))));
+/* ---------- opening splash ---------- */
+const SPLASH=document.getElementById('splash')?.outerHTML||'';
+function splash(){
+ const sp=document.getElementById('splash');if(!sp)return;
+ const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
+ let done=false,raf=0;
+ const root=document.documentElement;root.classList.add('splashing');
+ const finish=()=>{if(done)return;done=true;cancelAnimationFrame(raf);const fl=document.getElementById('flyer');
+  if(fl&&fl.dataset.landed){fl.remove();sp.remove();root.classList.remove('splashing');return}
+  if(fl)fl.remove();$('tf').setAttribute('opacity',1);$('liq').setAttribute('opacity',0);root.classList.remove('splashing');sp.classList.add('out');setTimeout(()=>sp.remove(),550)};
+ sp.addEventListener('click',finish);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('liq').setAttribute('opacity',0);$('tf').setAttribute('opacity',1);setTimeout(finish,1100);return}
+ /* find where the harakat (kasra, fatha) sit: draw the word with and without them and compare */
+ function marks(){
+  try{const cv=document.createElement('canvas');cv.width=400;cv.height=300;const g=cv.getContext('2d',{willReadFrequently:true});
+   const font=getComputedStyle($('tf')).fontFamily;g.font='700 118px '+font;g.textAlign='center';g.direction='rtl';
+   g.fillText('طيبة',200,190);const a=g.getImageData(0,0,400,300).data;g.clearRect(0,0,400,300);g.fillText('طِيبَة',200,190);const b=g.getImageData(0,0,400,300).data;
+   const m=new Uint8Array(400*300);for(let i=0;i<m.length;i++)m[i]=b[i*4+3]>140&&a[i*4+3]<60?1:0;
+   const out=[];for(let i=0;i<m.length;i++)if(m[i]){let n=0,sx=0,sy=0,sxx=0,syy=0,sxy=0,st=[i];m[i]=0;while(st.length){const k=st.pop(),x=k%400,y=k/400|0;n++;sx+=x;sy+=y;sxx+=x*x;syy+=y*y;sxy+=x*y;for(const q of[k-1,k+1,k-400,k+400])if(q>=0&&q<m.length&&m[q]){m[q]=0;st.push(q)}}
+    if(n>25){const mx=sx/n,my=sy/n,a=sxx/n-mx*mx,c=syy/n-my*my,b=sxy/n-mx*my,tr=(a+c)/2,dd=Math.sqrt(Math.max(0,tr*tr-(a*c-b*b)));out.push({x:mx,y:my,r:Math.max(5,Math.min(10,Math.sqrt(n/Math.PI))),L:2*Math.sqrt(tr+dd)+2,S:2*Math.sqrt(Math.max(0,tr-dd))+2,ang:Math.atan2(tr+dd-a,b||1e-6)*180/Math.PI})}}
+   return out.slice(0,4)}catch(e){return[]}
+ }
+ const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,inQ=p=>p*p,cl=p=>Math.max(0,Math.min(1,p));
+ function run(){
+  let bb;try{bb=$('tb').getBBox()}catch(e){}
+  if(!bb||!bb.width)bb={x:80,y:110,width:240,height:110};
+  const right=bb.x+bb.width,mid=bb.y+bb.height*.55,dots=marks(),dg=$('dots');
+  const ds=dots.map((d,i)=>{const e=document.createElementNS(ns,'ellipse');dg.appendChild(e);return{...d,e,t0:2.1}});
+  const t0=performance.now();
+  const step=now=>{const t=(now-t0)/1000;
+   /* 1. a white drop falls and lands where the word starts (right side, Arabic reads right to left) */
+   const dx=right-14,fall=cl(t/.6),land=cl((t-.6)/.25),merge=cl((t-.75)/.3);
+   const dy=-40+(mid+10+40)*inQ(fall);
+   const drop=$('drop');drop.setAttribute('cx',dx);drop.setAttribute('cy',dy);
+   drop.setAttribute('rx',(9+land*9)*(1-merge));drop.setAttribute('ry',(14-land*7)*(1-merge));
+   /* 2. the word flows out of it like liquid */
+   const p=ease(cl((t-.7)/1.45)),w=p*(bb.width+40);
+   $('revr').setAttribute('x',right+20-w);$('revr').setAttribute('width',w);
+   const head=$('head');head.setAttribute('cx',right+14-w);head.setAttribute('cy',mid+Math.sin(t*9)*6);head.setAttribute('r',t>.7&&p<1?20*Math.sin(Math.PI*Math.min(1,p*1.05)):0);
+   /* 3. the harakat drop in last, like the dot of the i in the video */
+   for(const d of ds){const q=cl((t-d.t0)/.38),s=ease(cl((t-d.t0-.3)/.1)),y=-30+(d.y+30)*inQ(q);
+    /* a round falling drop that lands and flattens into the harakat stroke */
+    d.e.setAttribute('cx',d.x);d.e.setAttribute('cy',y);d.e.setAttribute('rx',q>0?d.r+(d.L/2-d.r)*s:0);d.e.setAttribute('ry',q>0?d.r*1.3+(d.S/2-d.r*1.3)*s:0);d.e.setAttribute('transform',`rotate(${(d.ang*s).toFixed(1)} ${d.x} ${y.toFixed(1)})`)}
+   /* 4. settle into the crisp word, hold, then open the shop */
+   const tail=ds.length?2.1+.38:2.2,f=cl((t-tail)/.16);
+   dg.setAttribute('opacity',1-f);
+   $('tf').setAttribute('opacity',f);$('liq').setAttribute('opacity',1-f);
+   if(t>tail+.7){fly();return}
+   raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+  /* 5. the middle letters melt away, ط and ة join, and fly up to become the logo in the top bar */
+  function fly(){
+   const svg=sp.querySelector('svg'),tb=$('tb');
+   let eT,eE;try{eT=tb.getExtentOfChar(0);eE=tb.getExtentOfChar(3)}catch(e){}
+   if(!eT||!eE||!(eT.x>eE.x)){eT={x:bb.x+bb.width*.62,width:bb.width*.38};eE={x:bb.x,width:bb.width*.24}}
+   const top=bb.y-60,H=bb.height+120,cx=bb.x+bb.width/2,wT=eT.width,wE=eE.width,L0=cx-(wT+wE)/2;
+   const gE=L0-eE.x,gT=L0+wE-eT.x;
+   const g=document.createElementNS(ns,'g');svg.appendChild(g);
+   const piece=(id,x0,x1)=>{const cp=document.createElementNS(ns,'clipPath');cp.id=id;const r=document.createElementNS(ns,'rect');r.setAttribute('x',x0);r.setAttribute('y',top);r.setAttribute('width',Math.max(0,x1-x0));r.setAttribute('height',H);cp.appendChild(r);svg.querySelector('defs').appendChild(cp);
+    const gg=document.createElementNS(ns,'g');const tx=tb.cloneNode(true);tx.removeAttribute('id');tx.setAttribute('clip-path',`url(#${id})`);gg.appendChild(tx);g.appendChild(gg);return gg};
+   const pT=piece('cpT',eT.x-1,bb.x+bb.width+20),pE=piece('cpE',bb.x-20,eE.x+eE.width+1),pM=piece('cpM',eE.x+eE.width+1,eT.x-1);
+   const mC=(eE.x+eE.width+eT.x)/2;
+   /* where the joined pair sits on screen, and where the logo waits */
+   const M=svg.getScreenCTM(),sx=M?M.a:1,ox=M?M.e:0,oy=M?M.f:0;
+   const cv=document.createElement('canvas').getContext('2d');cv.font='700 17px '+getComputedStyle(tb).fontFamily;const w17=cv.measureText('طة').width||30;
+   const s0=sx*(wT+wE)/w17,X0=sx*cx+ox-20*s0,Y0=sx*190+oy-27*s0;
+   const fl=document.createElement('div');fl.id='flyer';fl.innerHTML='<svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#80C40B" opacity="0"/><text x="20" y="27" text-anchor="middle" direction="rtl" font-family="Lemonada,Readex Pro,sans-serif" font-weight="700" font-size="17" fill="#fff">طة</text></svg>';
+   const m0=performance.now(),eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;let handed=false,X1,Y1,s1;
+   const go=now=>{const m=(now-m0)/1000;
+    $('tf').setAttribute('opacity',1-cl(m/.2));
+    const j=eio(cl((m-.12)/.5));
+    pT.setAttribute('transform',`translate(${(gT*j).toFixed(2)} 0)`);pE.setAttribute('transform',`translate(${(gE*j).toFixed(2)} 0)`);
+    pM.setAttribute('opacity',1-cl((m-.1)/.3));pM.setAttribute('transform',`translate(${mC} 0) scale(${(1-.8*j).toFixed(3)} 1) translate(${-mC} 0)`);
+    if(m>=.66&&!handed){handed=true;document.body.appendChild(fl);svg.style.visibility='hidden';
+     const mk=document.querySelector('.top .bar>.mark'),r=mk?mk.getBoundingClientRect():{left:16,top:16,width:40};X1=r.left;Y1=r.top;s1=r.width/40}
+    if(handed){const q=eio(cl((m-.66)/.8)),s=s0*Math.pow(s1/s0,q),arc=Math.sin(Math.PI*q)*28;
+     fl.style.transform=`translate(${(X0+(X1-X0)*q).toFixed(1)}px,${(Y0+(Y1-Y0)*q-arc).toFixed(1)}px) scale(${s.toFixed(4)})`;
+     fl.querySelector('circle').setAttribute('opacity',cl((m-.7)/.35).toFixed(3));
+     sp.style.background=`rgba(128,196,11,${(1-cl((m-.78)/.55)).toFixed(3)})`}
+    else fl.style.transform=`translate(${X0}px,${Y0}px) scale(${s0})`;
+    if(m>1.5){fl.dataset.landed=1;finish();return}
+    raf=requestAnimationFrame(go)};
+   raf=requestAnimationFrame(go);
+  }
+ }
+ const ready=document.fonts&&document.fonts.load?document.fonts.load('700 118px Lemonada','طِيبَة'):Promise.resolve();
+ Promise.race([ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{if(!done)run()},()=>{if(!done)run()});
+}
+splash();
+/* tap the logo in the top bar to watch the opening again */
+document.addEventListener('click',e=>{const mk=e.target.closest('.top .bar>.mark');if(!mk||document.getElementById('splash')||!SPLASH)return;
+ scrollTo(0,0);document.body.insertAdjacentHTML('afterbegin',SPLASH);splash()});
+const start=d=>{if(d&&d.draft)draft=d.draft;route()};
+window.claude?.hot?.snapshot?.(()=>({draft}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+
+</script>
+</body>
+</html>
