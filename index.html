@@ -50,7 +50,8 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;strok
 .search input{border:0;background:none;outline:0;flex:1;font-size:16px;height:100%}
 .search .ic{color:var(--mute)}
 .chips{display:flex;gap:8px;margin-block:14px 16px}
-.chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.chip img{border-radius:50%;object-fit:cover;flex:none}
+.chip{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:5px;padding-inline-end:15px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500}
 .chip.on{background:var(--btn);border-color:var(--btn);color:#fff}
 .head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;gap:12px}
 .head h2{font-size:24px}.head small{color:var(--mute);font-size:14px}
@@ -376,7 +377,7 @@ nav.tabs a,nav.tabs button{font-size:12px;white-space:nowrap}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
-const K='attara-demo-v1',KD='attara-draft-v1',KL='attara-lang';
+const K='attara-demo-v2',KD='attara-draft-v1',KL='attara-lang';
 const LANGS=[['ar','العربية','ع'],['uz','O‘zbekcha','UZ']];
 const LOC={ar:'ar-EG',uz:'uz-Latn-UZ'};
 let L='ar';try{const l=localStorage.getItem(KL);if(LANGS.some(x=>x[0]===l))L=l}catch(e){}
@@ -490,92 +491,93 @@ const t=(k,...a)=>{const v=D[L][k]??D.ar[k];return typeof v==='function'?v(...a)
 const tr=o=>o==null?'':typeof o==='string'?o:(o[L]||o.ar||Object.values(o).find(Boolean)||'');
 const langName=()=>LANGS.find(x=>x[0]===L)[1];
 
+const categoryPhoto={all:'all',spice:'zarchava',herb:'herb',oil:'zaytun',honey:'sidr',seed:'seed',beauty:'beauty'};
 const CATS=['spice','herb','oil','honey','seed','beauty'];
 const CK={spice:['بهارات','توابل','ziravor','специ','приправ','spice'],herb:['اعشاب','عشب','شاي','مشروب',"o'simlik","dorivor o't","o't",'giyoh','choy','трав','чай','herb','tea'],oil:['زيت','زيوت',"yog'",'масл','oil'],honey:['عسل','asal','мед','honey'],seed:['بذور','بذر','فواكه مجففه','مجففات',"urug'",'quruq meva','семен','сухофрукт','seed','dried fruit'],beauty:['حناء','حنه','ماء ورد','حرمل','xina','atirgul','isiriq','хна','розов','гармал','henna','rose water','harmal']};
 const SHAPES=['jar','bottle','heap','leaves','tea','incense'];
 
 const P0=[
-{id:'p1',n:T4('كمون بلدي','Mahalliy zira','Зира (кумин) местная','Baladi cumin'),cat:'spice',pr:85,u:G(100),k:'heap',c:'#9C6B35',on:1,
+{id:'p1',img:'images/zira.jpg',n:T4('كمون بلدي','Mahalliy zira','Зира (кумин) местная','Baladi cumin'),cat:'spice',pr:85,u:G(100),k:'heap',c:'#9C6B35',on:1,
  ing:T4('بذور كمون مصري ١٠٠٪، بدون إضافات أو مواد حافظة.','100% Misr zirasi urug‘i, qo‘shimcha va konservantlarsiz.','Семена египетского кумина 100%, без добавок и консервантов.','100% Egyptian cumin seeds, no additives or preservatives.'),
  use:T4('يُضاف إلى الفول والعدس والمشويات. يُحفظ في برطمان محكم بعيداً عن الرطوبة.','Ful (fasol), yasmiq va kaboblarga qo‘shiladi. Namlikdan uzoqda, zich yopiladigan bankada saqlang.','Добавляйте в фуль, чечевицу и блюда на гриле. Храните в плотно закрытой банке вдали от влаги.','Add to ful, lentils and grilled food. Keep in an airtight jar away from moisture.'),
  kw:['كمون','zira','кумин','зира','cumin'],
  v:[V('field','يُزرع الكمون البلدي في أراضي صعيد مصر','Mahalliy zira Yuqori Misr dalalarida yetishtiriladi','Кумин выращивают на полях Верхнего Египта','Baladi cumin is grown in the fields of Upper Egypt'),V('sun','تُجفف البذور طبيعياً تحت الشمس','Urug‘lar quyoshda tabiiy usulda quritiladi','Семена сушат на солнце естественным путём','The seeds are dried naturally in the sun'),V('grind','يُنقّى ويُطحن طازجاً في المحل حسب الطلب','Do‘konda tozalanib, buyurtmaga ko‘ra yangi tuyiladi','В магазине их очищают и мелют свежими под заказ','Cleaned and freshly ground in the shop to order'),V('dish','رشة على الفول أو العدس تعطي الطعم المصري الأصيل','Ful yoki yasmiqqa bir chimdim: asl Misr ta’mi','Щепотка в фуль или чечевицу даёт настоящий египетский вкус','A pinch on ful or lentils gives the real Egyptian taste')]},
-{id:'p2',n:T4('كركم مطحون','Tuyilgan zarchava','Куркума молотая','Ground turmeric'),cat:'spice',pr:70,u:G(100),k:'heap',c:'#D9A21B',on:1,
+{id:'p2',img:'images/zarchava.jpg',n:T4('كركم مطحون','Tuyilgan zarchava','Куркума молотая','Ground turmeric'),cat:'spice',pr:70,u:G(100),k:'heap',c:'#D9A21B',on:1,
  ing:T4('جذور كركم مجففة ومطحونة ١٠٠٪.','100% quritilgan va tuyilgan zarchava ildizi.','Высушенный и молотый корень куркумы 100%.','100% dried and ground turmeric root.'),
  use:T4('للأرز والشوربة والدجاج، ويمكن إضافة رشة إلى الحليب الدافئ مع ملعقة عسل.','Guruch, sho‘rva va tovuqqa. Iliq sutga bir chimdim va bir qoshiq asal qo‘shish ham mumkin.','Для риса, супов и курицы. Можно добавить щепотку в тёплое молоко с ложкой мёда.','For rice, soups and chicken. A pinch in warm milk with a spoon of honey works too.'),
  kw:['كركم','zarchava','куркум','turmeric']},
-{id:'p3',n:T4('فلفل أسود','Qora murch','Чёрный перец','Black pepper'),cat:'spice',pr:110,u:G(100),k:'heap',c:'#3A2E26',on:1,
+{id:'p3',img:'images/murch.jpg',n:T4('فلفل أسود','Qora murch','Чёрный перец','Black pepper'),cat:'spice',pr:110,u:G(100),k:'heap',c:'#3A2E26',on:1,
  ing:T4('حبوب فلفل أسود كاملة أو مطحونة طازجاً.','Butun yoki yangi tuyilgan qora murch donlari.','Чёрный перец горошком или свежемолотый.','Whole or freshly ground black peppercorns.'),
  use:T4('للشوربة واللحوم والسلطات. يُطحن قبل الاستعمال ليبقى عطرياً.','Sho‘rva, go‘sht va salatlarga. Hidi ketmasligi uchun ishlatishdan oldin tuying.','Для супов, мяса и салатов. Мелите перед использованием.','For soups, meat and salads. Grind just before use.'),
  kw:['فلفل','فلفل اسود','murch','qora murch','перец','pepper']},
-{id:'p15',n:T4('قرفة','Dolchin','Корица','Cinnamon'),cat:'spice',pr:90,u:G(100),k:'heap',c:'#8B4A22',on:1,
+{id:'p15',img:'images/dolchin.jpg',n:T4('قرفة','Dolchin','Корица','Cinnamon'),cat:'spice',pr:90,u:G(100),k:'heap',c:'#8B4A22',on:1,
  ing:T4('أعواد قرفة سيلاني أو قرفة مطحونة.','Seylon dolchini tayoqchalari yoki tuyilgan dolchin.','Палочки цейлонской корицы или молотая корица.','Ceylon cinnamon sticks or ground cinnamon.'),
  use:T4('للحلويات والأرز باللبن والمشروبات الدافئة.','Shirinliklar, sutli guruch va iliq ichimliklarga.','Для выпечки, рисового пудинга и тёплых напитков.','For sweets, rice pudding and warm drinks.'),
  kw:['قرفه','قرفة','dolchin','корица','cinnamon']},
-{id:'p16',n:T4('حبهان','Hil','Кардамон','Cardamom'),cat:'spice',pr:260,u:G(50),k:'heap',c:'#7E9A4E',on:1,
+{id:'p16',img:'images/hil.jpg',n:T4('حبهان','Hil','Кардамон','Cardamom'),cat:'spice',pr:260,u:G(50),k:'heap',c:'#7E9A4E',on:1,
  ing:T4('حبهان أخضر كامل.','Butun yashil hil.','Зелёный кардамон целиком.','Whole green cardamom.'),
  use:T4('حبتان مع القهوة أو الشاي، ويُضاف إلى الأرز والحلويات.','Qahva yoki choyga ikki dona; guruch va shirinliklarga ham qo‘shiladi.','Два стручка в кофе или чай; также в рис и сладости.','Two pods in coffee or tea; also in rice and sweets.'),
  kw:['حبهان','هيل','hil','кардамон','cardamom']},
-{id:'p4',n:T4('كركديه أسواني','Asvon karkadesi','Каркаде асуанский','Aswan hibiscus'),cat:'herb',pr:120,u:G(250),k:'heap',c:'#8E1B33',on:1,
+{id:'p4',img:'images/karkade.jpg',n:T4('كركديه أسواني','Asvon karkadesi','Каркаде асуанский','Aswan hibiscus'),cat:'herb',pr:120,u:G(250),k:'heap',c:'#8E1B33',on:1,
  ing:T4('زهور كركديه أسواني مجففة ١٠٠٪.','100% quritilgan Asvon karkade gullari.','Сушёные цветы асуанского каркаде 100%.','100% dried Aswan hibiscus flowers.'),
  use:T4('ملعقتان كبيرتان لكل لتر ماء. يُنقع بارداً ٤ ساعات أو يُغلى ٥ دقائق، ويُحلى حسب الرغبة.','Bir litr suvga ikki osh qoshiq. 4 soat sovuq suvda damlang yoki 5 daqiqa qaynating, ta’bga ko‘ra shirinlang.','Две столовые ложки на литр воды. Настаивайте в холодной воде 4 часа или кипятите 5 минут, подсластите по вкусу.','Two tablespoons per litre of water. Steep cold for 4 hours or boil for 5 minutes, and sweeten to taste.'),
  kw:['كركديه','كركاديه','karkade','каркаде','гибискус','hibiscus'],
  v:[V('field','زهور الكركديه من حقول أسوان','Karkade gullari Asvon dalalaridan','Цветы каркаде с полей Асуана','Hibiscus flowers from the fields of Aswan'),V('sun','تُقطف الزهور وتُجفف في الشمس','Gullar terilib, quyoshda quritiladi','Цветы собирают и сушат на солнце','The flowers are picked and dried in the sun'),V('grind','تُفرز يدوياً لاختيار أفضل الزهور','Eng yaxshi gullar qo‘lda saralanadi','Лучшие цветы отбирают вручную','The best flowers are sorted by hand'),V('cup','يُنقع بارداً أو يُغلى خمس دقائق','Sovuq suvda damlanadi yoki 5 daqiqa qaynatiladi','Заваривают холодным или кипятят 5 минут','Steep it cold or boil it for five minutes')]},
-{id:'p5',n:T4('ينسون','Anis','Анис','Anise'),cat:'herb',pr:60,u:G(100),k:'heap',c:'#B49C63',on:1,
+{id:'p5',img:'images/anis.jpg',n:T4('ينسون','Anis','Анис','Anise'),cat:'herb',pr:60,u:G(100),k:'heap',c:'#B49C63',on:1,
  ing:T4('بذور ينسون مصري.','Misr anisi urug‘i.','Семена египетского аниса.','Egyptian anise seeds.'),
  use:T4('ملعقة صغيرة في كوب ماء مغلي، تُترك ٥ دقائق ثم تُصفى.','Bir choy qoshiqni bir piyola qaynoq suvga soling, 5 daqiqadan keyin suzing.','Чайную ложку залейте стаканом кипятка, через 5 минут процедите.','One teaspoon in a cup of boiling water; leave 5 minutes, then strain.'),
  kw:['ينسون','يانسون','anis','анис','anise']},
-{id:'p6',n:T4('نعناع مجفف','Quritilgan yalpiz','Мята сушёная','Dried mint'),cat:'herb',pr:45,u:G(50),k:'leaves',c:'#4E7D3A',on:1,
+{id:'p6',img:'images/yalpiz.jpg',n:T4('نعناع مجفف','Quritilgan yalpiz','Мята сушёная','Dried mint'),cat:'herb',pr:45,u:G(50),k:'leaves',c:'#4E7D3A',on:1,
  ing:T4('أوراق نعناع بلدي مجففة.','Quritilgan mahalliy yalpiz barglari.','Сушёные листья местной мяты.','Dried local mint leaves.'),
  use:T4('مع الشاي أو منفرداً، ويُضاف إلى السلطات والزبادي.','Choy bilan yoki alohida damlang; salat va qatiqqa ham qo‘shiladi.','С чаем или отдельно; добавляйте в салаты и йогурт.','With tea or on its own; also good in salads and yoghurt.'),
  kw:['نعناع','yalpiz','мят','mint']},
-{id:'p17',n:T4('بابونج','Romashka (moychechak)','Ромашка','Chamomile'),cat:'herb',pr:55,u:G(50),k:'heap',c:'#E2C35A',on:1,
+{id:'p17',img:'images/moychechak.jpg',n:T4('بابونج','Romashka (moychechak)','Ромашка','Chamomile'),cat:'herb',pr:55,u:G(50),k:'heap',c:'#E2C35A',on:1,
  ing:T4('زهور بابونج مجففة ١٠٠٪.','100% quritilgan romashka gullari.','Сушёные цветки ромашки 100%.','100% dried chamomile flowers.'),
  use:T4('ملعقة صغيرة في كوب ماء مغلي، تُترك ٥ دقائق. مناسب قبل النوم.','Bir piyola qaynoq suvga bir choy qoshiq, 5 daqiqa damlang. Uxlashdan oldin yaxshi.','Чайная ложка на чашку кипятка, 5 минут. Хорошо перед сном.','One teaspoon per cup of boiling water, 5 minutes. Good before bed.'),
  kw:['بابونج','بابونق','romashka','moychechak','ромашк','chamomile']},
-{id:'p7',n:T4('زيت حبة البركة','Sedana yog‘i','Масло чёрного тмина','Black seed oil'),cat:'oil',pr:180,u:ML(100),k:'bottle',c:'#3A331F',on:1,
+{id:'p7',img:'images/sedana-yogi.jpg',n:T4('زيت حبة البركة','Sedana yog‘i','Масло чёрного тмина','Black seed oil'),cat:'oil',pr:180,u:ML(100),k:'bottle',c:'#3A331F',on:1,
  ing:T4('زيت بذور حبة البركة معصور على البارد ١٠٠٪.','100% sovuq presslangan sedana urug‘i yog‘i.','Масло семян чёрного тмина холодного отжима 100%.','100% cold-pressed black seed oil.'),
  use:T4('ملعقة صغيرة يومياً، أو تدليك فروة الرأس قبل الاستحمام بساعة.','Kuniga bir choy qoshiq yoki cho‘milishdan bir soat oldin bosh terisiga surting.','По чайной ложке в день или втирайте в кожу головы за час до мытья.','One teaspoon a day, or massage into the scalp an hour before washing.'),
  kw:['زيت حبه البركه','حبه البركه','الحبه السوداء','حبه سوداء',"sedana yog'",'sedana','черного тмина','черный тмин','нигелл','black seed','nigella'],
  v:[V('field','بذور حبة البركة السوداء','Sedananing qora urug‘lari','Чёрные семена нигеллы','The black seeds of nigella'),V('press','تُعصر على البارد لتحتفظ بفوائدها','Foydasi saqlanishi uchun sovuq usulda presslanadi','Отжимают холодным способом, чтобы сохранить пользу','Cold-pressed to keep its benefits'),V('pack','تُعبأ في زجاج داكن يحميها من الضوء','Yorug‘likdan himoya qiluvchi to‘q rangli shishaga quyiladi','Разливают в тёмное стекло, которое защищает от света','Bottled in dark glass that protects it from light'),V('cup','ملعقة صغيرة يومياً أو للشعر','Kuniga bir choy qoshiq yoki soch uchun','По чайной ложке в день или для волос','A teaspoon a day, or for the hair')]},
-{id:'p8',n:T4('زيت زيتون بكر ممتاز','Extra virgin zaytun yog‘i','Оливковое масло Extra Virgin','Extra virgin olive oil'),cat:'oil',pr:320,u:ML(500),k:'bottle',c:'#7E8C2A',on:1,
+{id:'p8',img:'images/zaytun.jpg',n:T4('زيت زيتون بكر ممتاز','Extra virgin zaytun yog‘i','Оливковое масло Extra Virgin','Extra virgin olive oil'),cat:'oil',pr:320,u:ML(500),k:'bottle',c:'#7E8C2A',on:1,
  ing:T4('زيت زيتون بكر ممتاز، عصرة أولى.','Birinchi sovuq presslangan extra virgin zaytun yog‘i.','Оливковое масло первого отжима Extra Virgin.','Extra virgin olive oil, first press.'),
  use:T4('للسلطات والطبخ على نار هادئة.','Salatlar va past olovda pishirish uchun.','Для салатов и готовки на слабом огне.','For salads and cooking over low heat.'),
  kw:['زيتون','zaytun','оливк','olive']},
-{id:'p9',n:T4('زيت اللوز الحلو','Shirin bodom yog‘i','Масло сладкого миндаля','Sweet almond oil'),cat:'oil',pr:210,u:ML(100),k:'bottle',c:'#D3AE63',on:0,back:3,
+{id:'p9',img:'images/bodom.jpg',n:T4('زيت اللوز الحلو','Shirin bodom yog‘i','Масло сладкого миндаля','Sweet almond oil'),cat:'oil',pr:210,u:ML(100),k:'bottle',c:'#D3AE63',on:0,back:3,
  ing:T4('زيت لوز حلو نقي معصور على البارد.','Sovuq presslangan toza shirin bodom yog‘i.','Чистое масло сладкого миндаля холодного отжима.','Pure cold-pressed sweet almond oil.'),
  use:T4('للبشرة والشعر: بضع قطرات تُدلّك بلطف.','Teri va soch uchun: bir necha tomchini yengil uqalab surting.','Для кожи и волос: несколько капель, мягко втирая.','For skin and hair: massage in a few drops gently.'),
  kw:['لوز','زيت اللوز','bodom','миндал','almond']},
-{id:'p10',n:T4('عسل سدر','Sidr asali','Мёд сидр','Sidr honey'),cat:'honey',pr:450,u:G(500),k:'jar',c:'#C2780F',on:1,
+{id:'p10',img:'images/sidr.jpg',n:T4('عسل سدر','Sidr asali','Мёд сидр','Sidr honey'),cat:'honey',pr:450,u:G(500),k:'jar',c:'#C2780F',on:1,
  ing:T4('عسل نحل سدر طبيعي ١٠٠٪ غير مُسخّن.','100% tabiiy, qizdirilmagan sidr asali.','Натуральный мёд сидр 100%, без нагрева.','100% natural, unheated sidr honey.'),
  use:T4('ملعقة على الريق، أو مع الشاي الدافئ وليس المغلي.','Nahorga bir qoshiq yoki iliq (qaynoq emas) choy bilan.','Ложку натощак или с тёплым, не горячим, чаем.','A spoon on an empty stomach, or with warm (not boiling) tea.'),
  kw:['سدر','عسل','sidr','сидр'],
  v:[V('hive','من مناحل السدر','Sidr asalarichilik xo‘jaliklaridan','С пасек сидра','From sidr apiaries'),V('press','يُفرز العسل من الشمع دون تسخين','Asal mumdan qizdirmasdan ajratiladi','Мёд отделяют от воска без нагрева','The honey is separated from the wax without heating'),V('pack','يُعبأ مباشرة في برطمانات زجاجية','To‘g‘ridan-to‘g‘ri shisha bankalarga quyiladi','Сразу разливают в стеклянные банки','Poured straight into glass jars'),V('cup','ملعقة على الريق أو مع مشروب دافئ','Nahorga bir qoshiq yoki iliq ichimlik bilan','Ложка натощак или с тёплым напитком','A spoon on an empty stomach or with a warm drink')]},
-{id:'p11',n:T4('عسل حبة البركة','Sedana asali','Мёд с цветов чёрного тмина','Black seed honey'),cat:'honey',pr:380,u:G(500),k:'jar',c:'#5C3510',on:0,back:5,
+{id:'p11',img:'images/sedana-asali.jpg',n:T4('عسل حبة البركة','Sedana asali','Мёд с цветов чёрного тмина','Black seed honey'),cat:'honey',pr:380,u:G(500),k:'jar',c:'#5C3510',on:0,back:5,
  ing:T4('عسل نحل من رحيق زهور حبة البركة.','Sedana gullari nektaridan olingan asal.','Мёд из нектара цветов чёрного тмина.','Honey from the nectar of black seed flowers.'),
  use:T4('ملعقة صغيرة صباحاً، ويُحفظ بعيداً عن الحرارة.','Ertalab bir choy qoshiq; issiqdan uzoqda saqlang.','Чайная ложка утром; храните вдали от тепла.','A teaspoon in the morning; keep away from heat.'),
  kw:['عسل حبه البركه','عسل الحبه','عسل','sedana asal','мед черного тмина','мед с цветов черного тмина','black seed honey']},
-{id:'p12',n:T4('شاي أخضر بالنعناع','Yalpizli ko‘k choy','Зелёный чай с мятой','Green tea with mint'),cat:'herb',pr:90,u:T4('٢٥ كيس','25 paket','25 пакетиков','25 bags'),k:'tea',c:'#5F8A3B',on:1,
+{id:'p12',img:'images/choy.jpg',n:T4('شاي أخضر بالنعناع','Yalpizli ko‘k choy','Зелёный чай с мятой','Green tea with mint'),cat:'herb',pr:90,u:T4('٢٥ كيس','25 paket','25 пакетиков','25 bags'),k:'tea',c:'#5F8A3B',on:1,
  ing:T4('أوراق شاي أخضر مع نعناع مجفف.','Ko‘k choy barglari va quritilgan yalpiz.','Листья зелёного чая с сушёной мятой.','Green tea leaves with dried mint.'),
  use:T4('كيس لكل كوب ماء ساخن (٨٠ درجة)، يُترك ٣ دقائق.','Bir piyola issiq suvga (80°) bir paket, 3 daqiqa damlang.','Один пакетик на чашку горячей воды (80°), 3 минуты.','One bag per cup of hot water (80°C), steep for 3 minutes.'),
  kw:['شاي اخضر','شاي',"ko'k choy",'зеленый чай','green tea']},
-{id:'p18',n:T4('بذور الكتان','Zig‘ir urug‘i','Семена льна','Flax seeds'),cat:'seed',pr:65,u:G(250),k:'heap',c:'#8B5A2B',on:1,
+{id:'p18',img:'images/zigir.jpg',n:T4('بذور الكتان','Zig‘ir urug‘i','Семена льна','Flax seeds'),cat:'seed',pr:65,u:G(250),k:'heap',c:'#8B5A2B',on:1,
  ing:T4('بذور كتان بني نظيفة ١٠٠٪.','100% tozalangan jigarrang zig‘ir urug‘i.','Чистые коричневые семена льна 100%.','100% clean brown flax seeds.'),
  use:T4('ملعقة على الزبادي أو الشوفان أو السلطة، ويُفضل طحنها قبل الأكل.','Qatiq, suli bo‘tqasi yoki salatga bir qoshiq; yeyishdan oldin tuygan ma’qul.','Ложку в йогурт, овсянку или салат; лучше смолоть перед едой.','A spoon on yoghurt, oats or salad; best ground before eating.'),
  kw:['كتان','بذور الكتان',"zig'ir",'лен','льна','flax']},
-{id:'p19',n:T4('تين مجفف','Quritilgan anjir','Сушёный инжир','Dried figs'),cat:'seed',pr:140,u:G(250),k:'heap',c:'#9A6A3A',on:1,
+{id:'p19',img:'images/anjir.jpg',n:T4('تين مجفف','Quritilgan anjir','Сушёный инжир','Dried figs'),cat:'seed',pr:140,u:G(250),k:'heap',c:'#9A6A3A',on:1,
  ing:T4('تين مجفف طبيعياً بدون سكر مضاف.','Shakar qo‘shilmagan, tabiiy quritilgan anjir.','Инжир естественной сушки без добавленного сахара.','Naturally dried figs, no added sugar.'),
  use:T4('يؤكل كوجبة خفيفة أو يُنقع في الماء ليلة كاملة.','Yengil tamaddi sifatida yeyiladi yoki bir kecha suvda ivitiladi.','Как перекус или замочите в воде на ночь.','Eat as a snack, or soak in water overnight.'),
  kw:['تين','تين مجفف','anjir','инжир','fig']},
-{id:'p20',n:T4('حناء','Xina','Хна','Henna'),cat:'beauty',pr:75,u:G(100),k:'heap',c:'#6B7A2E',on:1,
+{id:'p20',img:'images/xina.jpg',n:T4('حناء','Xina','Хна','Henna'),cat:'beauty',pr:75,u:G(100),k:'heap',c:'#6B7A2E',on:1,
  ing:T4('أوراق حناء مطحونة ناعمة ١٠٠٪ بدون كيماويات.','100% mayda tuyilgan xina barglari, kimyoviy moddalarsiz.','Молотые листья хны 100%, без химии.','100% finely ground henna leaves, no chemicals.'),
  use:T4('تُعجن بماء دافئ وتُترك ساعتين، ثم توضع على الشعر ساعة إلى ثلاث ساعات.','Iliq suvda qorib 2 soat qoldiring, keyin sochga 1–3 soat surting.','Замесите с тёплой водой, оставьте на 2 часа, затем нанесите на волосы на 1–3 часа.','Mix with warm water, rest 2 hours, then apply to hair for 1–3 hours.'),
  kw:['حناء','حنه','حنا','xina','хна','henna']},
-{id:'p14',n:T4('ماء ورد','Atirgul suvi','Розовая вода','Rose water'),cat:'beauty',pr:60,u:ML(250),k:'bottle',c:'#E9A7B5',on:1,
+{id:'p14',img:'images/atirgul.jpg',n:T4('ماء ورد','Atirgul suvi','Розовая вода','Rose water'),cat:'beauty',pr:60,u:ML(250),k:'bottle',c:'#E9A7B5',on:1,
  ing:T4('ماء ورد مقطر طبيعي ١٠٠٪.','100% tabiiy distillangan atirgul suvi.','Натуральная дистиллированная розовая вода 100%.','100% natural distilled rose water.'),
  use:T4('للبشرة كتونر، ونقطة في الحلويات والمشروبات.','Teri uchun tonik sifatida; shirinlik va ichimliklarga bir necha tomchi.','Как тоник для кожи; несколько капель в сладости и напитки.','As a skin toner; a few drops in sweets and drinks.'),
  kw:['ماء ورد','ورد','atirgul','atirgul suvi','розов','rose water']},
-{id:'p13',n:T4('حرمل','Isiriq','Гармала','Harmal (Syrian rue)'),cat:'beauty',pr:50,u:G(100),k:'incense',c:'#7A5A3A',on:1,
+{id:'p13',img:'images/isiriq.jpg',n:T4('حرمل','Isiriq','Гармала','Harmal (Syrian rue)'),cat:'beauty',pr:50,u:G(100),k:'incense',c:'#7A5A3A',on:1,
  ing:T4('بذور حرمل مجففة ونظيفة.','Quritilgan va tozalangan isiriq urug‘i.','Сушёные очищенные семена гармалы.','Dried, cleaned harmal seeds.'),
  use:T4('يُبخّر على الفحم في المبخرة لتعطير البيت. لا يؤكل.','Uyni xushbo‘y qilish uchun cho‘g‘ ustida tutatiladi. Yeyilmaydi.','Окуривают на угле в курильнице. Не для еды.','Burn on charcoal to scent the home. Not for eating.'),
  kw:['حرمل','isiriq','исирык','гармал','harmal']}
@@ -605,7 +607,20 @@ const allNames=p=>typeof p.n==='string'?[p.n]:Object.values(p.n||{});
 
 const seed=()=>({products:P0.map(p=>({...p,back:p.back==null?'':iso(addDays(p.back))})),settings:JSON.parse(JSON.stringify(SET0)),cart:{},favs:[],orders:[],resv:[],next:1041});
 let S=null;
-try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+try{
+ S=JSON.parse(localStorage.getItem(K));
+ if(!S){
+  const legacy=JSON.parse(localStorage.getItem('attara-demo-v1'));
+  if(Array.isArray(legacy?.products)){
+   S=legacy;
+   for(const p of S.products){
+    const original=P0.find(x=>x.id===p.id);
+    if(original&&!p.img)p.img=original.img;
+   }
+   localStorage.setItem(K,JSON.stringify(S));
+  }
+ }
+}catch(e){}
 if(!S||!Array.isArray(S.products))S=seed();
 /* catalogue from before the new categories: take the new sample products, keep orders */
 if(S.products.some(p=>p.cat==='tea'||p.cat==='scent')){S.products=seed().products;const ids=new Set(S.products.map(p=>p.id));for(const k of Object.keys(S.cart||{}))if(!ids.has(k))delete S.cart[k];S.favs=(S.favs||[]).filter(x=>ids.has(x));try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
@@ -691,7 +706,7 @@ function langSw(){
 /* ---------- views ---------- */
 function card(p){
  return `<article class="card${p.on?'':' off'}" data-open="${p.id}">
- <div class="pic">${pic(p)}${p.v&&!p.img?`<span class="vid">${I.play}${t('video')}</span>`:''}${p.on?'':`<span class="out">${t('sold_out')}</span>`}</div>
+ <div class="pic">${pic(p)}${p.v?`<span class="vid">${I.play}${t('video')}</span>`:''}${p.on?'':`<span class="out">${t('sold_out')}</span>`}</div>
  <button class="fav${isFav(p.id)?' on':''}" data-fav="${p.id}" aria-label="${esc(t('fav_aria'))}">${I.heart}</button>
  <h3>${esc(tr(p.n))}</h3><p class="unit">${esc(tr(p.u))}</p>
  <div class="row"><b class="price">${money(p.pr)}</b>${p.on?`<button class="add" data-add="${p.id}" aria-label="${esc(t('add_aria'))}">${I.plus}</button>`:`<span class="soon">${esc(t('arrives',shortD(p.back)))}</span>`}</div>
@@ -710,7 +725,7 @@ function home(){
  </div></header>
  <main class="wrap shop">
   <label class="search">${I.search}<span class="sr">${t('search_sr')}</span><input id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(ui.q)}" autocomplete="off"></label>
-  <div class="chips scroll" role="tablist">${['all',...CATS].map(c=>`<button class="chip${ui.cat===c?' on':''}" data-cat="${c}" role="tab" aria-selected="${ui.cat===c}">${c==='all'?t('all'):catN(c)}</button>`).join('')}</div>
+  <div class="chips scroll" role="tablist">${['all',...CATS].map(c=>`<button class="chip${ui.cat===c?' on':''}" data-cat="${c}" role="tab" aria-selected="${ui.cat===c}"><img src="images/${categoryPhoto[c]}.jpg" width="32" height="32" alt="">${c==='all'?t('all'):catN(c)}</button>`).join('')}</div>
   <div class="head"><h2>${ui.cat==='all'?t('all_products'):catN(ui.cat)}</h2><small id="cnt"></small></div>
   <div class="grid" id="grid">${gridHTML()}</div>
   <footer class="foot"><span>${esc(tr(st.hours))}</span><span>${esc(tr(st.delivery))}</span><span>${t('demo_note')}</span><a class="btn ghost" href="#admin">${I.lock}${t('owner_login')}</a></footer>
@@ -766,7 +781,7 @@ function sheet(){
  return `<div class="ovl" data-close="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(tr(p.n))}">
  <button class="x" data-close="1" aria-label="${esc(t('close'))}">${I.x}</button>
  <div class="big">${media}</div>
- ${p.v&&!v&&!p.img?`<button class="play" data-video="${p.id}">${I.play}${t('watch')}</button>`:''}
+ ${p.v&&!v?`<button class="play" data-video="${p.id}">${I.play}${t('watch')}</button>`:''}
  <h2>${esc(tr(p.n))}</h2><p class="meta">${catN(p.cat)} · ${esc(tr(p.u))}</p>
  <div class="pbar"><b>${money(p.pr)}</b><span class="st ${p.on?'ok':'no'}">${p.on?t('in_stock'):t('out_stock')+' · '+esc(back)}</span></div>
  <div class="sec"><h4>${t('ing')}</h4><p>${esc(tr(p.ing))}</p></div>
